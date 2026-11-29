@@ -11,7 +11,7 @@ export default function BudgetTab() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="px-4 py-5 bg-white rounded-2xl space-y-4 sm:space-y-3 ">
+    <div className="px-4 py-5 bg-white rounded-2xl space-y-4 sm:space-y-3">
       <TabHeader
         title="Budget"
         buttonName="Create Budget"
@@ -21,7 +21,7 @@ export default function BudgetTab() {
         <BudgetPieChart />
         <BudgetCategories />
       </div>
-      <div className="bg-Purple-Theme flex items-center justify-between gap-5 rounded-lg px-3 py-5 sm:p-5">
+      <div onClick={() => setIsOpen(!isOpen)} className="bg-Purple-Theme flex items-center justify-between gap-5 rounded-lg px-3 py-5 sm:p-5 cursor-pointer">
         <div className="flex items-center gap-3">
           <HiOutlineLightBulb className="hidden sm:block text-5xl text-Purple" />
           <div>
@@ -31,14 +31,13 @@ export default function BudgetTab() {
             </p>
           </div>
         </div>
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="flex justify-center items-center size-10 sm:size-12 p-2 bg-Purple rounded-lg cursor-pointer"
+        <div
+          className="flex justify-center items-center size-10 sm:size-12 p-2 bg-Purple rounded-lg"
         >
           <IoIosArrowForward
             className={`text-3xl text-white ${isOpen ? "-rotate-90" : "rotate-0"} duration-300`}
           />
-        </button>
+        </div>
       </div>
 
       <BudgetTip isOpen={isOpen} setIsOpen={() => setIsOpen(false)} />
