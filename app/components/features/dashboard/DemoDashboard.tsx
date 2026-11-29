@@ -12,7 +12,7 @@ import OverviewTab from "./OverviewTab";
 import BudgetTab from "./BudgetTab";
 import BillsTab from "./billsTab/BillsTab";
 export default function DemoDashboard() {
-  const [activeTab, setActiveTab] = useState("Bills");
+  const [activeTab, setActiveTab] = useState("Overview");
   const tabs = [
     {
       icon: <MdOutlineDashboard />,
