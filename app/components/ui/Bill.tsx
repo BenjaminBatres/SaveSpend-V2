@@ -71,7 +71,12 @@ export default function Bill({
       {/* Amount */}
       <td className="font-semibold pl-5 text-right md:text-left space-y-1">
         <div className="md:hidden capitalize text-lg">{frequency}</div>
-        <div>${amount.toFixed(2)}</div>
+        <span className="text-[#E05252] font-semibold">
+            {new Intl.NumberFormat("en-US", {
+              style: "currency",
+              currency: "USD",
+            }).format(amount * -1)}
+          </span>
         <div className="sm:hidden font-normal text-sm text-zinc-500">
           {category}
         </div>
@@ -83,7 +88,7 @@ export default function Bill({
       {/* Status */}
       <td className="hidden md:table-cell pl-5">
         <div
-          className={`py-0.5 px-3 w-fit rounded-full font-semibold capitalize ${getBillStatus(status)}`}
+          className={`py-0.5 px-3 w-fit rounded-full font-medium capitalize ${getBillStatus(status)}`}
         >
           {status}
         </div>
