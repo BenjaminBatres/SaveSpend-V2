@@ -23,14 +23,14 @@ export default function BillsTab() {
         desc="Keep track of your upcoming bills."
         buttonName="Add Bill"
       />
-      <div className="grid md:grid-cols-2 gap-4">
+      <div className="flex flex-col md:flex-row gap-4">
         <BillsOverview />
-        <div>
+        <div className="md:w-1/2 lg:w-auto">
           <Calendar
             mode="single"
             selected={date}
             onSelect={setDate}
-            className="rounded-lg border shadow w-full xl:w-100"
+            className="rounded-lg border shadow w-full lg:w-60 xl:w-90"
           />
         </div>
       </div>

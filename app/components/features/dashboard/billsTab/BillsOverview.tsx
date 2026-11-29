@@ -1,7 +1,6 @@
 import { IoCalendarOutline } from "react-icons/io5";
 import { TbReceipt } from "react-icons/tb";
 import { demoBills } from "@/app/data/demo-bills";
-import { getBillStatus } from "@/lib/bill.utils";
 import UpcomingBill from "@/app/components/ui/UpcomingBill";
 
 export default function BillsOverview() {
@@ -25,7 +24,7 @@ export default function BillsOverview() {
   const overdue = demoBills.find((bill) => bill.status === "overdue");
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 md:w-1/2 lg:w-auto lg:flex-1">
       <div className="grid xl:grid-cols-2 gap-4">
         {billsOverview.map((overview, id) => (
           <div
