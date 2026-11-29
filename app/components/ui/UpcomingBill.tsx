@@ -23,13 +23,13 @@ export default function UpcomingBill({
 
   const getBillStatus = (status?: string) => {
     if (status === "paid") {
-      return "bg-Green text-white";
+      return "bg-[#E5F7EE] text-Green";
     }
     if (status === "upcoming") {
-      return "bg-zinc-400 text-white";
+      return "bg-[#F0E9FF] text-Purple";
     }
     if (status === "overdue") {
-      return "bg-red-900 text-rose-400";
+      return "bg-[#FDEBEC] text-[#d75b1d]";
     }
   };
   return (
