@@ -44,7 +44,7 @@ export default function Bill({
         {/* Status */}
         <div className="flex items-center gap-2">
           <div
-            className={`md:hidden py-0.5 px-3 w-fit rounded-full font-semibold capitalize ${getBillStatus(status)}`}
+            className={`md:hidden py-0.5 px-3 w-fit rounded-full font-medium capitalize ${getBillStatus(status)}`}
           >
             {status}
           </div>
