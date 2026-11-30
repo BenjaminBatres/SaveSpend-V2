@@ -1,8 +1,5 @@
-import React from "react";
-import { BsThreeDots } from "react-icons/bs";
 import { FaCarAlt } from "react-icons/fa";
 import { FaHouse, FaPlane } from "react-icons/fa6";
-import { IoCarOutline } from "react-icons/io5";
 import Goal from "../../ui/Goal";
 
 export default function SavingsGoals() {
@@ -14,7 +11,7 @@ export default function SavingsGoals() {
       title: "Dream Vacation",
       amount: 2000,
       spent: 1200,
-      dueDate: "11-1-2027",
+      dueDate: "2027-7-1",
     },
     {
       icon: <FaHouse />,
@@ -23,7 +20,7 @@ export default function SavingsGoals() {
       title: "New Laptop",
       amount: 2000,
       spent: 1200,
-      dueDate: "11-1-2027",
+      dueDate: "2027-12-1",
     },
     {
       icon: <FaCarAlt />,
@@ -32,7 +29,7 @@ export default function SavingsGoals() {
       title: "Emergency Fund",
       amount: 2000,
       spent: 1200,
-      dueDate: "11-1-2027",
+      dueDate: "Ongoing",
     },
   ];
   return (

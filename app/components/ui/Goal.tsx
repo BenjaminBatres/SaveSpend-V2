@@ -60,13 +60,19 @@ export default function Goal({
         </div>
       </div>
       <div className="flex items-center gap-2.5 text-Gray-purple">
-        <IoCalendarOutline className="text-lg"/>
+        <IoCalendarOutline className="text-lg" />
         <p className="font-medium text-sm md:text-base">
           Due:{" "}
-          {new Date(dueDate).toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "short",
-          })}
+          {dueDate === "Ongoing" ? (
+            "Ongoing"
+          ) : (
+            <>
+              {new Date(dueDate).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "short",
+              })}
+            </>
+          )}
         </p>
       </div>
       <BsThreeDots className="absolute top-5 right-5 text-2xl" />
