@@ -33,7 +33,7 @@ export default function SavingsOverview() {
   };
   return (
     <div className="grid lg:grid-cols-2 gap-4">
-      <div className="rounded-2xl bg-Purple-Theme p-4 flex justify-between">
+      <div className="rounded-2xl bg-Purple-Theme p-4 flex justify-between flex-wrap sm:flex-nowrap">
         <div className="flex gap-3">
           <div className="flex justify-center items-center size-12 rounded-lg bg-linear-to-t to-white from-[#e2d5fc]">
             <FaWallet className="text-3xl text-Purple" />
@@ -54,22 +54,22 @@ export default function SavingsOverview() {
           <LuChartNoAxesCombined className="text-5xl text-Purple" />
         </div>
       </div>
-      <div className="rounded-2xl shadow py-4 px-5 flex items-center justify-between gap-2">
+      <div className="rounded-2xl shadow py-4 px-4 sm:px-5 flex flex-col xs:flex-row xs:items-center justify-between gap-x-2 xs:gap-y-4">
         <div className="space-y-3.5">
           <div className="flex items-center gap-3">
             <div className="flex justify-center items-center size-12 bg-linear-to-t to-white from-[#e2d5fc] rounded-2xl">
-              <FaRegCalendarAlt className="text-[28px] text-Purple" />
+              <FaRegCalendarAlt className="text-2xl sm:text-[28px] text-Purple" />
             </div>
             <h3 className="text-xl font-semibold">Monthly Savings</h3>
           </div>
-          <div>
+          <div className="hidden xs:block">
             <h2 className="text-[28px] sm:text-[30px] leading-[100%] font-semibold">
               $150.00
             </h2>
             <p className="text-Gray-purple">of $500 goal</p>
           </div>
         </div>
-        <div className="relative">
+        <div className="relative mb-4">
           <ChartContainer
             config={chartConfig}
             className="aspect-square w-full h-30"
@@ -96,6 +96,10 @@ export default function SavingsOverview() {
               {percentage}%
             </span>
           </div>
+        </div>
+        <div className="flex items-center justify-between xs:hidden">
+          <h2 className="text-2xl font-semibold">$150.00</h2>
+          <p className="text-Gray-purple">of $500 goal</p>
         </div>
       </div>
     </div>

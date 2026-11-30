@@ -20,6 +20,7 @@
   --color-Blue: #5684d8;
   --color-Blue-Theme: #f1f5ff;
   --color-Gray-purple: #746B83;
+  --breakpoint-xs: 440px;
   --background-image-Hero-background: radial-gradient(125% 125% at 50% -40%, #8c5cff 40%, #f2f2f0);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
