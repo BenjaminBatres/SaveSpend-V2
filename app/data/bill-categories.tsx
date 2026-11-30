@@ -1,17 +1,3 @@
-import {
-  House,
-  Zap,
-  CarFront,
-  Clapperboard,
-  HeartPulse,
-  GraduationCap,
-  ShoppingBag,
-  Utensils,
-  Smartphone,
-  ShieldCheck,
-  Wallet,
-  CircleDollarSign,
-} from "lucide-react";
 import { AiFillDollarCircle } from "react-icons/ai";
 import { FaGraduationCap, FaHouse, FaUtensils } from "react-icons/fa6";
 import { FiZap } from "react-icons/fi";
