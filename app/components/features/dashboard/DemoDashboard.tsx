@@ -11,6 +11,7 @@ import TransactionsTab from "./TransactionsTab";
 import OverviewTab from "./OverviewTab";
 import BudgetTab from "./BudgetTab";
 import BillsTab from "./billsTab/BillsTab";
+import SavingsTab from "./SavingsTab";
 export default function DemoDashboard() {
   const [activeTab, setActiveTab] = useState("Overview");
   const tabs = [
@@ -50,6 +51,7 @@ export default function DemoDashboard() {
         {activeTab === "Transactions" && <TransactionsTab />}
         {activeTab === "Budget" && <BudgetTab />}
         {activeTab === "Bills" && <BillsTab />}
+        {activeTab === "Savings" && <SavingsTab />}
       </main>
     </>
   );
