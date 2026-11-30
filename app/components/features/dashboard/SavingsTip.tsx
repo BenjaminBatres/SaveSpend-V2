@@ -22,7 +22,7 @@ export default function SavingsTip() {
       <Image
         src={SavingsImg}
         alt=""
-        className="absolute right-4 top-6 sm:block w-10 sm:w-30"
+        className="absolute right-4 top-7 w-10 sm:w-22"
       />
     </div>
   );
