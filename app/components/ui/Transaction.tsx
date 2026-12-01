@@ -9,6 +9,7 @@ interface ITransactions {
   date: string;
 }
 
+
 export default function Transaction({
   id,
   description,
@@ -19,6 +20,7 @@ export default function Transaction({
 }: ITransactions) {
   const colors = categoryColors[category];
   return (
+
     <tr key={id} className="border-b">
         {/* Date Desktop */}
       <td className="hidden sm:table-cell pl-5 py-4 font-medium">
@@ -79,5 +81,6 @@ export default function Transaction({
         </span>
       </td>
     </tr>
+
   );
 }

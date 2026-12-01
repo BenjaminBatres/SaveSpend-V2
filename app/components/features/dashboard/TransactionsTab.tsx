@@ -7,10 +7,12 @@ import Transaction from "../../ui/Transaction";
 import { useState } from "react";
 import { RiFilter2Fill } from "react-icons/ri";
 import { PiSortAscendingFill } from "react-icons/pi";
+import Transactions from "./Transactions";
 
 export default function TransactionsTab() {
-  const [select, setSelect] = useState("All Categories");
   const [sortBy, setSortBy] = useState("Latest");
+  const [category, setCategory] = useState("All Categories");
+  const [searchTerm, setSearchTerm] = useState("");
 
   const categories = [
     "All Categories",
@@ -19,7 +21,7 @@ export default function TransactionsTab() {
     "Entertainment",
     "Transportation",
     "Shopping",
-    "Utilites",
+    "Utilities",
     "Health",
     "Housing",
     "Education",
@@ -28,8 +30,23 @@ export default function TransactionsTab() {
   const sortByOptions = ["Latest", "A to Z", "Z to A", "Highest", "Lowest"];
   const tableTop = ["Date", "Description", "Category", "Amount"];
 
+  const latestFirst = (a: any, b: any) =>
+    new Date(b.date).getTime() - new Date(a.date).getTime();
+
+  const AToZ = (a: any, b: any) => a.description.localeCompare(b.description);
+  const ZToA = (a: any, b: any) => b.description.localeCompare(a.description);
+
+  const highestAmount = (a: any, b: any) => b.amount - a.amount;
+  const lowestAmount = (a: any, b: any) => a.amount - b.amount;
+
+  const filteredTransactions = demoTransactions.filter((transaction) =>
+    transaction.description
+      .toLocaleLowerCase()
+      .includes(searchTerm.toLowerCase()),
+  );
+
   return (
-    <div className="px-4 py-5 bg-white rounded-2xl space-y-4">
+    <div className="px-4 py-5 bg-white rounded-2xl space-y-4 min-h-screen">
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-y-3 justify-between">
         <div className="space-y-1.5">
           <h2 className="text-3xl font-semibold text-center sm:text-left">
@@ -59,11 +76,15 @@ export default function TransactionsTab() {
           <FiSearch className="absolute left-11 text-lg" />
           <input
             type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
             className="sm:hidden border border-zinc-200 shadow rounded-lg py-2 pl-10 pr-4 outline-Purple w-full"
             placeholder="Search trans..."
           />
           <input
             type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
             className="hidden sm:block border border-zinc-200 shadow rounded-lg py-2 pl-10 pr-4 outline-Purple w-full"
             placeholder="Search transactions..."
           />
@@ -71,12 +92,15 @@ export default function TransactionsTab() {
         <div className="flex gap-2 sm:gap-4 justify-end">
           <TransactionFilters
             icon={<RiFilter2Fill />}
-            name={select}
+            name={category}
+            setSelected={setCategory}
             filters={categories}
+            width="w-49.25"
           />
           <TransactionFilters
             icon={<PiSortAscendingFill />}
             name={sortBy}
+            setSelected={setSortBy}
             filters={sortByOptions}
           />
         </div>
@@ -96,17 +120,62 @@ export default function TransactionsTab() {
           </tr>
         </thead>
         <tbody>
-          {demoTransactions.map((transaction) => (
-            <Transaction
-              key={transaction.id}
-              amount={transaction.amount}
-              id={transaction.id}
-              category={transaction.category}
-              date={transaction.date}
-              description={transaction.description}
-              type={transaction.type}
-            />
-          ))}
+          {searchTerm === "" ? (
+            <>
+              {sortBy === "Latest" && (
+                <Transactions
+                  transactions={demoTransactions}
+                  sortFunction={latestFirst}
+                  category={category}
+                />
+              )}
+              {sortBy === "A to Z" && (
+                <Transactions
+                  transactions={demoTransactions}
+                  sortFunction={AToZ}
+                  category={category}
+                />
+              )}
+              {sortBy === "Z to A" && (
+                <Transactions
+                  transactions={demoTransactions}
+                  sortFunction={ZToA}
+                  category={category}
+                />
+              )}
+              {sortBy === "Highest" && (
+                <Transactions
+                  transactions={demoTransactions}
+                  sortFunction={highestAmount}
+                  category={category}
+                />
+              )}
+              {sortBy === "Lowest" && (
+                <Transactions
+                  transactions={demoTransactions}
+                  sortFunction={lowestAmount}
+                  category={category}
+                />
+              )}
+            </>
+          ) : (
+            <>
+              {filteredTransactions.length < 1 && (
+                <td className="text-xl font-bold p-5">No Results</td>
+              )}
+              {filteredTransactions.map((transaction) => (
+                <Transaction
+                  key={transaction.id}
+                  amount={transaction.amount}
+                  id={transaction.id}
+                  category={transaction.category}
+                  date={transaction.date}
+                  description={transaction.description}
+                  type={transaction.type}
+                />
+              ))}
+            </>
+          )}
         </tbody>
       </table>
     </div>
