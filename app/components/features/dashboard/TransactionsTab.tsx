@@ -8,8 +8,10 @@ import { useState } from "react";
 import { RiFilter2Fill } from "react-icons/ri";
 import { PiSortAscendingFill } from "react-icons/pi";
 import Transactions from "./Transactions";
+import AddTransactionModal from "./modals/AddTransactionModal";
 
 export default function TransactionsTab() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [sortBy, setSortBy] = useState("Latest");
   const [category, setCategory] = useState("All Categories");
   const [searchTerm, setSearchTerm] = useState("");
@@ -65,9 +67,16 @@ export default function TransactionsTab() {
               {demoUser.name.split("")[0]}
             </div>
           </div>
-          <button className="bg-Purple px-3 py-2 rounded-full text-white flex items-center gap-1.5">
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="bg-Purple px-3 py-2 rounded-full text-white flex items-center gap-1.5 cursor-pointer"
+          >
             <IoAddOutline className="text-2xl" /> Add Transaction
           </button>
+          <AddTransactionModal
+            isModalOpen={isModalOpen}
+            setIsModalOpen={() => setIsModalOpen(false)}
+          />
         </div>
       </div>
 
