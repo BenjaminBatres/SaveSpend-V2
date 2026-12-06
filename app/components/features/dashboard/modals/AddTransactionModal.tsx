@@ -4,17 +4,30 @@ import { FaCheck, FaChevronDown } from "react-icons/fa6";
 import { FiDatabase } from "react-icons/fi";
 import { IoCloseOutline } from "react-icons/io5";
 import { selectPosition } from "@/app/consts/SelectMenuPosition";
+import { BsExclamationCircle } from "react-icons/bs";
+import type Transaction from "@/app/types/transaction";
 interface IProps {
   isModalOpen: boolean;
-  setIsModalOpen: () => void;
+  setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  addTransaction: (item: any) => void;
 }
+
 export default function AddTransactionModal({
   setIsModalOpen,
   isModalOpen,
+  addTransaction,
 }: IProps) {
   const [select, setSelect] = useState<keyof typeof selectPosition>("Food");
+  const [date, setDate] = useState<Date | undefined>(new Date());
   const [isOpen, setIsOpen] = useState(false);
+  const [message, setMessage] = useState("");
   const topPosition = selectPosition[select];
+  const [transaction, setTransaction] = useState({
+    description: "",
+    amount: 0,
+    category: select,
+    date: date?.toLocaleDateString("en-CA") ?? "",
+  });
 
   const categories: (keyof typeof selectPosition)[] = [
     "Food",
@@ -33,6 +46,46 @@ export default function AddTransactionModal({
     setSelect(categories[id]);
   };
 
+  const handleAddTransaction = () => {
+    setMessage("");
+
+    if (!transaction.description.trim()) {
+      return setMessage("Please enter a transaction name.");
+    }
+
+    if (transaction.amount <= 0) {
+      return setMessage("Amount must be greater than $0.");
+    }
+
+    if (!date) {
+      return setMessage("Please select a date.");
+    }
+
+    const newTransaction: Omit<Transaction, "id"> = {
+      description: transaction.description.trim(),
+      amount: transaction.amount,
+      category: select,
+      date: date.toLocaleDateString("en-CA"),
+    };
+
+    addTransaction({
+      ...newTransaction,
+      id: crypto.randomUUID(),
+    });
+
+    setTransaction({
+      description: "",
+      amount: 0,
+      category: select,
+      date: date?.toLocaleDateString("en-CA") ?? "",
+    });
+
+    setSelect("Food");
+    setDate(new Date());
+    setIsOpen(false);
+    setIsModalOpen(false);
+  };
+
   useEffect(() => {
     document.body.style.overflow = isModalOpen ? "hidden" : "auto";
 
@@ -45,12 +98,12 @@ export default function AddTransactionModal({
       className={`${isModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"} fixed inset-0 flex justify-center items-center z-50`}
     >
       <div
-        onClick={setIsModalOpen}
+        onClick={() => setIsModalOpen(false)}
         className="fixed inset-0 bg-black/30 z-50"
       />
       <div className="bg-white w-[93%] sm:w-140 z-50 px-4 py-8 sm:p-6 rounded-2xl space-y-6 relative">
         <IoCloseOutline
-          onClick={setIsModalOpen}
+          onClick={() => setIsModalOpen(false)}
           className="absolute right-4 top-6 text-4xl cursor-pointer"
         />
         <div className="flex gap-4">
@@ -67,6 +120,13 @@ export default function AddTransactionModal({
             <label className="text-lg font-semibold">Name</label>
             <input
               type="text"
+              value={transaction.description}
+              onChange={(e) =>
+                setTransaction((prev) => ({
+                  ...prev,
+                  description: e.target.value,
+                }))
+              }
               className="border rounded-lg px-3 py-2 outline-Purple"
               placeholder="Netflix"
             />
@@ -100,26 +160,41 @@ export default function AddTransactionModal({
           <div className="flex flex-col gap-1">
             <label className="text-lg font-semibold">Amount</label>
             <input
-            min={1}
-            onKeyDown={(e) => {
-              if (e.key === "-" || e.key === "e") {
-                e.preventDefault();
+              value={transaction.amount}
+              min={1}
+              onKeyDown={(e) => {
+                if (e.key === "-" || e.key === "e") {
+                  e.preventDefault();
+                }
+              }}
+              onChange={(e) =>
+                setTransaction((prev) => ({
+                  ...prev,
+                  amount: Number(e.target.value),
+                }))
               }
-            }}
               type="number"
               className="border rounded-lg px-3 py-2 outline-Purple"
               placeholder="e.g. 50.00"
             />
           </div>
-          <DatePicker />
+          <DatePicker date={date} setDate={setDate} />
+          {message && (
+            <p className="flex items-center gap-2 text-pink-500 text-sm">
+              <BsExclamationCircle /> {message}
+            </p>
+          )}
           <div className="grid grid-cols-2 gap-4">
             <button
-              onClick={setIsModalOpen}
+              onClick={() => setIsModalOpen(false)}
               className="border rounded-xl py-3 font-semibold text-Purple cursor-pointer"
             >
               Cancel
             </button>
-            <button className="bg-Purple rounded-xl py-3 font-medium text-white flex items-center justify-center gap-2 text-[15px]">
+            <button
+              onClick={handleAddTransaction}
+              className="bg-Purple rounded-xl py-3 font-medium text-white flex items-center justify-center gap-2 text-[15px] cursor-pointer"
+            >
               <FaCheck className="text-[17px]" /> Add Transaction
             </button>
           </div>

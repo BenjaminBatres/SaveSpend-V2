@@ -44,7 +44,7 @@ export default function TransactionFilters({
       </button>
       {isOpen && (
         <div
-          className={`absolute top-15 right-0 w-38 ${width ? width : "md:w-full"}`}
+          className={`absolute top-15 right-0 w-38 ${width ? width : "md:w-full"} z-10`}
         >
           <div
             className={`flex flex-col gap-3 px-5 py-3 text-left bg-white shadow-[0_4px_24px_0]/25 rounded-lg max-h-75 ${filters.length > 5 && "overflow-y-scroll"}`}

@@ -1,7 +1,7 @@
 export const categoryColors  = {
   Food: {
     background: "#FFF0E5",
-    text: "#C56A32",
+    text: "#e68836",
   },
   Income: {
     background: "#E5F7EE",

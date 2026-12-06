@@ -1,24 +1,21 @@
 import { categoryColors } from "@/app/data/category-colors";
 import Transaction from "../../ui/Transaction";
-
-interface ITransactions {
-  id: string;
-  description: string;
-  category: keyof typeof categoryColors;
-  type: string;
-  amount: number;
-  date: string;
-}
+import type Transactions from "@/app/types/transaction";
 
 interface IProps {
-  transactions: ITransactions[];
+  demoTransactions: Transactions[];
+  transactions: Transactions[];
   category: string;
-  sortFunction: (a: ITransactions, b: ITransactions) => number;
+  sortFunction: (a: Transactions, b: Transactions) => number;
+  setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  handleEditClick: (item: string) => void;
 }
 
 export default function Transactions({
+  demoTransactions,
   transactions,
   category,
+  handleEditClick,
   sortFunction,
 }: IProps) {
   return (
@@ -27,15 +24,28 @@ export default function Transactions({
         <>
           {transactions.sort(sortFunction).map((transaction) => (
             <Transaction
+              handleEditClick={handleEditClick}
               key={transaction.id}
               amount={transaction.amount}
               id={transaction.id}
               category={transaction.category}
               date={transaction.date}
               description={transaction.description}
-              type={transaction.type}
+              
             />
           ))}
+          {/* {demoTransactions.sort(sortFunction).map((transaction) => (
+            <Transaction
+              handleEditClick={handleEditClick}
+              key={transaction.id}
+              amount={transaction.amount}
+              id={transaction.id}
+              category={transaction.category}
+              date={transaction.date}
+              description={transaction.description}
+              
+            />
+          ))} */}
         </>
       ) : (
         <>
@@ -44,15 +54,31 @@ export default function Transactions({
             .sort(sortFunction)
             .map((transaction) => (
               <Transaction
+                handleEditClick={handleEditClick}
                 key={transaction.id}
                 amount={transaction.amount}
                 id={transaction.id}
                 category={transaction.category}
                 date={transaction.date}
                 description={transaction.description}
-                type={transaction.type}
+                
               />
             ))}
+          {/* {demoTransactions
+            .filter((transaction) => transaction.category === category)
+            .sort(sortFunction)
+            .map((transaction) => (
+              <Transaction
+                handleEditClick={handleEditClick}
+                key={transaction.id}
+                amount={transaction.amount}
+                id={transaction.id}
+                category={transaction.category}
+                date={transaction.date}
+                description={transaction.description}
+                
+              />
+            ))} */}
         </>
       )}
     </>
