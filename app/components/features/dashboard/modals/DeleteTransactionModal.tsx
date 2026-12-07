@@ -82,7 +82,7 @@ export default function DeleteTransactionModal({
         </div>
 
         {transactionId.map((transaction) => (
-          <div className="flex justify-between items-center p-3 bg-Purple-Theme rounded-xl">
+          <div key={transaction.id} className="flex justify-between items-center p-3 bg-Purple-Theme rounded-xl">
             <div className="flex gap-4 items-center">
               <div
                 className="flex justify-center items-center size-16 rounded-full"
