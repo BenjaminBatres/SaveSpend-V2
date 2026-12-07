@@ -66,7 +66,7 @@ export default function DeleteTransactionModal({
         onClick={() => setIsDeleteModalOpen(false)}
         className="bg-black/50 fixed inset-0 z-50"
       />
-      <div className="bg-white w-[95%] sm:w-140 py-6 px-4 sm:p-6 z-50 rounded-2xl space-y-5 relative">
+      <div className="bg-white w-[93%] sm:w-140 py-6 px-4 sm:p-6 z-50 rounded-2xl space-y-5 relative">
         <IoClose
           onClick={() => setIsDeleteModalOpen(false)}
           className="absolute right-6 text-4xl cursor-pointer"
