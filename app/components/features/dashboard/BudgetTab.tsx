@@ -9,6 +9,7 @@ import BudgetTip from "../../ui/BudgetTip";
 
 export default function BudgetTab() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   return (
     <div className="px-4 py-5 bg-white rounded-2xl space-y-4 sm:space-y-3">
@@ -16,6 +17,8 @@ export default function BudgetTab() {
         title="Budget"
         buttonName="Create Budget"
         desc="Set and track your spending limits."
+        isModalOpen={isModalOpen}
+        setIsModalOpen={setIsModalOpen}
       />
       <div className="flex flex-col xl:flex-row gap-4">
         <BudgetPieChart />

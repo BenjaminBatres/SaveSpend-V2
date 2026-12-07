@@ -1,13 +1,16 @@
 import { demoUser } from "@/app/data/demo-data";
 import { IoAddOutline } from "react-icons/io5";
+import CreateBudgetModal from "../features/dashboard/modals/CreateBudgetModal";
 
 interface IProps {
   title: string;
   desc: string;
   buttonName: string;
+  isModalOpen: boolean
+  setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export default function TabHeader({title, desc, buttonName}:IProps) {
+export default function TabHeader({ title, desc, buttonName, setIsModalOpen, isModalOpen }: IProps) {
   return (
     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-y-3 justify-between">
       <div className="space-y-1.5">
@@ -27,9 +30,10 @@ export default function TabHeader({title, desc, buttonName}:IProps) {
             {demoUser.name.split("")[0]}
           </div>
         </div>
-        <button className="bg-Purple px-3 py-2 rounded-full text-white flex items-center gap-1.5">
+        <button onClick={() => setIsModalOpen(true)} className="bg-Purple px-3 py-2 rounded-full text-white flex items-center gap-1.5 cursor-pointer">
           <IoAddOutline className="text-2xl" /> {buttonName}
         </button>
+        {buttonName === "Create Budget" && <CreateBudgetModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />}
       </div>
     </div>
   );
