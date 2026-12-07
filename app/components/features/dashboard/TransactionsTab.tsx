@@ -46,8 +46,6 @@ export default function TransactionsTab() {
 
   const highestAmount = (a: any, b: any) => b.amount - a.amount;
   const lowestAmount = (a: any, b: any) => a.amount - b.amount;
-  console.log(transactions)
-  console.log(demoTransactions)
   const filteredTransactions = demoTransactions.filter((transaction) =>
     transaction.description
       .toLocaleLowerCase()
@@ -92,6 +90,7 @@ export default function TransactionsTab() {
           />
           {selectedTransaction && (
             <DeleteTransactionModal
+            transactions={demoTransactions}
               selectedTransaction={selectedTransaction}
               isDeleteModalOpen={isDeleteModalOpen}
               setIsDeleteModalOpen={setIsDeleteModalOpen}

@@ -21,6 +21,12 @@ export const billCategories: TBillCategory[] = [
     background: "#E8F3F4",
   },
   {
+    name: "Income",
+    icon: <LuWallet />,
+    color: "#397F83",
+    background: "#E8F3F4",
+  },
+  {
     name: "Utilities",
     icon: <FiZap />,
     color: "#A47A18",
