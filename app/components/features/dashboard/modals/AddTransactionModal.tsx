@@ -1,11 +1,12 @@
 import DatePicker from "@/components/ui/DatePicker";
 import { useEffect, useState } from "react";
-import { FaCheck, FaChevronDown } from "react-icons/fa6";
+import { FaCheck } from "react-icons/fa6";
 import { FiDatabase } from "react-icons/fi";
 import { IoCloseOutline } from "react-icons/io5";
 import { selectPosition } from "@/app/consts/SelectMenuPosition";
 import { BsExclamationCircle } from "react-icons/bs";
 import type Transaction from "@/app/types/transaction";
+import Category from "@/app/components/ui/Category";
 interface IProps {
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -19,32 +20,13 @@ export default function AddTransactionModal({
 }: IProps) {
   const [select, setSelect] = useState<keyof typeof selectPosition>("Food");
   const [date, setDate] = useState<Date>();
-  const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
-  const topPosition = selectPosition[select];
   const [transaction, setTransaction] = useState({
     description: "",
     amount: 0,
     category: select,
     date: date?.toLocaleDateString("en-CA") ?? "",
   });
-
-  const categories: (keyof typeof selectPosition)[] = [
-    "Food",
-    "Income",
-    "Entertainment",
-    "Transportation",
-    "Shopping",
-    "Utilities",
-    "Health",
-    "Housing",
-    "Education",
-  ];
-
-  const handleSelect = (id: number) => {
-    setIsOpen(false);
-    setSelect(categories[id]);
-  };
 
   const handleAddTransaction = () => {
     setMessage("");
@@ -82,7 +64,6 @@ export default function AddTransactionModal({
 
     setSelect("Food");
     setDate(new Date());
-    setIsOpen(false);
     setIsModalOpen(false);
   };
 
@@ -131,32 +112,7 @@ export default function AddTransactionModal({
               placeholder="Netflix"
             />
           </div>
-          <div className="relative flex flex-col gap-1">
-            <label className="text-lg font-semibold">Category</label>
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="w-full flex justify-between items-center border rounded-xl px-3 py-2 cursor-pointer"
-            >
-              <span className="font-medium">{select}</span>
-              <FaChevronDown className="text-sm" />
-            </button>
-            <div
-              className={`${isOpen ? "opacity-100" : "opacity-0 pointer-events-none"} bg-white absolute ${topPosition} w-full h left-0 p-1 shadow-[0_4px_25px]/25 rounded-lg z-20 flex flex-col`}
-            >
-              <div className="pl-2 py-1.5 text-[13px] text-Gray-purple">
-                All Categories
-              </div>
-              {categories.map((category, id) => (
-                <button
-                  onClick={() => handleSelect(id)}
-                  key={id}
-                  className="text-left cursor-pointer text-sm pl-2 py-1.5 pr-8"
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-          </div>
+          <Category select={select} setSelect={setSelect} />
           <div className="flex flex-col gap-1">
             <label className="text-lg font-semibold">Amount</label>
             <input
