@@ -18,7 +18,7 @@ export default function AddTransactionModal({
   addTransaction,
 }: IProps) {
   const [select, setSelect] = useState<keyof typeof selectPosition>("Food");
-  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [date, setDate] = useState<Date>();
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
   const topPosition = selectPosition[select];
