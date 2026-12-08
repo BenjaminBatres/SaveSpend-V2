@@ -1,7 +1,7 @@
 import { AiFillDollarCircle } from "react-icons/ai";
 import { FaGraduationCap, FaHouse, FaUtensils } from "react-icons/fa6";
 import { FiZap } from "react-icons/fi";
-import { IoCarOutline, IoShieldCheckmark } from "react-icons/io5";
+import { IoBag, IoCarOutline, IoShieldCheckmark } from "react-icons/io5";
 import { LuClapperboard, LuHeartPulse, LuWallet } from "react-icons/lu";
 import { MdOutlineSmartphone } from "react-icons/md";
 import { RiShoppingBag4Line } from "react-icons/ri";
@@ -58,7 +58,7 @@ export const billCategories: TBillCategory[] = [
   },
   {
     name: "Shopping",
-    icon: <RiShoppingBag4Line />,
+    icon: <IoBag />,
     color: "#C05283",
     background: "#FCEAF2",
   },
