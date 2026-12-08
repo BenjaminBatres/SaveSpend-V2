@@ -6,6 +6,21 @@ import { selectPosition } from "@/app/consts/SelectMenuPosition";
 import { billCategories } from "@/app/data/bill-categories";
 import DatePicker from "@/components/ui/DatePicker";
 import Category from "@/app/components/ui/Category";
+import Budget from "@/app/types/budget.types";
+import { BsExclamationCircle } from "react-icons/bs";
+import useDemoBudget from "@/app/hooks/use-demo-budgets";
+
+type FieldValues = {
+  spent: string;
+  amount: string;
+};
+
+type InputField = {
+  id: string;
+  label: string;
+  placeholder: string;
+  stateKey: keyof FieldValues;
+};
 interface IProps {
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -14,8 +29,70 @@ export default function CreateBudgetModal({
   isModalOpen,
   setIsModalOpen,
 }: IProps) {
-  const [date, setDate] = useState<Date>();
   const [select, setSelect] = useState<keyof typeof selectPosition>("Food");
+  const [message, setMessage] = useState("");
+  const [budget, setBudget] = useState({
+    category: select,
+    spent: 0,
+    amount: 0,
+  });
+
+  const inputFields: InputField[] = [
+    {
+      label: "Monthly Budget Amount",
+      id: "amount",
+      placeholder: "500",
+      stateKey: "amount",
+    },
+    {
+      label: "Budget Spent",
+      id: "spent",
+      placeholder: "200",
+      stateKey: "spent",
+    },
+  ];
+
+  const { addBudget } = useDemoBudget();
+
+  const handleInputChange = (stateKey: string, value: string) => {
+    setBudget({
+      ...budget,
+      [stateKey]: value,
+    });
+  };
+
+  const handleAddBudget = () => {
+    setMessage("");
+
+    if (budget.amount <= 0) {
+      return setMessage("Amount must be greater than $0.");
+    }
+    if (budget.spent <= 0) {
+      return setMessage("Spent must be greater than $0.");
+    }
+
+    const newBudget: Omit<Budget, "id"> = {
+      amount: budget.amount,
+      spent: budget.spent,
+      category: select,
+    };
+
+    console.log(newBudget)
+
+    addBudget({
+      ...newBudget,
+      id: crypto.randomUUID(),
+    });
+
+    setBudget({
+      category: select,
+      spent: 0,
+      amount: 0,
+    });
+
+    setSelect("Food");
+    setIsModalOpen(false);
+  };
 
   return (
     <div
@@ -42,31 +119,32 @@ export default function CreateBudgetModal({
           </div>
         </div>
         <Category select={select} setSelect={setSelect} />
-        <div className="flex flex-col gap-1">
-          <label className="text-lg font-semibold">Monthly Budget Amount</label>
-          <input
-            // value={transaction.amount}
-            min={1}
-            onKeyDown={(e) => {
-              if (e.key === "-" || e.key === "e") {
-                e.preventDefault();
+        {inputFields.map((field) => (
+          <div key={field.id} className="flex flex-col gap-1">
+            <label className="text-lg font-semibold">{field.label}</label>
+            <input
+              value={budget[field.stateKey] || ""}
+              min={1}
+              onKeyDown={(e) => {
+                if (e.key === "-" || e.key === "e") {
+                  e.preventDefault();
+                }
+              }}
+              onChange={(e) =>
+                handleInputChange(field.stateKey, e.target.value)
               }
-            }}
-            // onChange={(e) =>
-            //   setTransaction((prev) => ({
-            //     ...prev,
-            //     amount: Number(e.target.value),
-            //   }))
-            // }
-            type="number"
-            className="border rounded-lg px-3 py-2 outline-Purple"
-            placeholder="$ 500.00"
-          />
-        </div>
-        <div className="space-y-1">
-          <div className="text-lg font-semibold">Start Date</div>
-          <DatePicker date={date} setDate={setDate} />
-        </div>
+              type="number"
+              className="border rounded-lg px-3 py-2 outline-Purple"
+              placeholder={`$ ${field.placeholder}.00`}
+            />
+          </div>
+        ))}
+
+        {message && (
+          <p className="flex items-center gap-2 text-pink-500 text-sm">
+            <BsExclamationCircle /> {message}
+          </p>
+        )}
         <div className="grid grid-cols-2 gap-4">
           <button
             onClick={() => setIsModalOpen(false)}
@@ -75,10 +153,10 @@ export default function CreateBudgetModal({
             Cancel
           </button>
           <button
-            // onClick={handleAddTransaction}
+            onClick={handleAddBudget}
             className="bg-Purple rounded-xl py-3 font-medium text-white gap-2 cursor-pointer px-4"
           >
-             Create Budget
+            Create Budget
           </button>
         </div>
       </div>
