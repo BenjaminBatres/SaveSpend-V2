@@ -1,14 +1,10 @@
-import { useState } from "react";
-import { FaChevronDown } from "react-icons/fa6";
+import { useEffect, useState } from "react";
 import { IoClose } from "react-icons/io5";
 import { RiTargetFill } from "react-icons/ri";
 import { selectPosition } from "@/app/consts/SelectMenuPosition";
-import { billCategories } from "@/app/data/bill-categories";
-import DatePicker from "@/components/ui/DatePicker";
 import Category from "@/app/components/ui/Category";
 import Budget from "@/app/types/budget.types";
 import { BsExclamationCircle } from "react-icons/bs";
-import useDemoBudget from "@/app/hooks/use-demo-budgets";
 
 type FieldValues = {
   spent: string;
@@ -24,10 +20,12 @@ type InputField = {
 interface IProps {
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  addBudget: (item: any) => void;
 }
 export default function CreateBudgetModal({
   isModalOpen,
   setIsModalOpen,
+  addBudget,
 }: IProps) {
   const [select, setSelect] = useState<keyof typeof selectPosition>("Food");
   const [message, setMessage] = useState("");
@@ -52,8 +50,6 @@ export default function CreateBudgetModal({
     },
   ];
 
-  const { addBudget } = useDemoBudget();
-
   const handleInputChange = (stateKey: string, value: string) => {
     setBudget({
       ...budget,
@@ -77,8 +73,6 @@ export default function CreateBudgetModal({
       category: select,
     };
 
-    console.log(newBudget)
-
     addBudget({
       ...newBudget,
       id: crypto.randomUUID(),
@@ -93,6 +87,14 @@ export default function CreateBudgetModal({
     setSelect("Food");
     setIsModalOpen(false);
   };
+
+  useEffect(() => {
+    document.body.style.overflow = isModalOpen ? "hidden" : "auto";
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [isModalOpen]);
 
   return (
     <div
