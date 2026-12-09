@@ -8,9 +8,10 @@ interface IProps {
   buttonName: string;
   isModalOpen: boolean
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  addItem: (item: any) => void;
 }
 
-export default function TabHeader({ title, desc, buttonName, setIsModalOpen, isModalOpen }: IProps) {
+export default function TabHeader({ title, desc, buttonName, setIsModalOpen, isModalOpen, addItem }: IProps) {
   return (
     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-y-3 justify-between">
       <div className="space-y-1.5">
@@ -33,7 +34,7 @@ export default function TabHeader({ title, desc, buttonName, setIsModalOpen, isM
         <button onClick={() => setIsModalOpen(true)} className="bg-Purple px-3 py-2 rounded-full text-white flex items-center gap-1.5 cursor-pointer">
           <IoAddOutline className="text-2xl" /> {buttonName}
         </button>
-        {buttonName === "Create Budget" && <CreateBudgetModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />}
+        {buttonName === "Create Budget" && <CreateBudgetModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} addBudget={addItem} />}
       </div>
     </div>
   );
