@@ -53,7 +53,7 @@ export default function CreateBudgetModal({
   const handleInputChange = (stateKey: string, value: string) => {
     setBudget({
       ...budget,
-      [stateKey]: value,
+      [stateKey]: Number(value)
     });
   };
 
