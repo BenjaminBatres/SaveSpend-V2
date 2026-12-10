@@ -53,7 +53,7 @@ export default function CreateBudgetModal({
   const handleInputChange = (stateKey: string, value: string) => {
     setBudget({
       ...budget,
-      [stateKey]: Number(value)
+      [stateKey]: Number(value),
     });
   };
 
@@ -62,6 +62,9 @@ export default function CreateBudgetModal({
 
     if (budget.amount <= 0) {
       return setMessage("Amount must be greater than $0.");
+    }
+    if (budget.amount > 10000) {
+      return setMessage("Budget cannot exceed $10,000.");
     }
     if (budget.spent <= 0) {
       return setMessage("Spent must be greater than $0.");
@@ -127,6 +130,7 @@ export default function CreateBudgetModal({
             <input
               value={budget[field.stateKey] || ""}
               min={1}
+              max={10000}
               onKeyDown={(e) => {
                 if (e.key === "-" || e.key === "e") {
                   e.preventDefault();
