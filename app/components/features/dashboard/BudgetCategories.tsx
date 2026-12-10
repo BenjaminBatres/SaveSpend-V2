@@ -5,9 +5,9 @@ interface IProps {
 }
 export default function BudgetCategories({ budgets }: IProps) {
   return (
-    <div className="shadow rounded-2xl p-4 pr-0 space-y-6 xl:w-1/2 2xl:w-[65%]">
+    <div className="shadow rounded-2xl p-4 pr-0 space-y-6 xl:w-[65%]">
       <h2 className="text-xl font-semibold">Budget Categories</h2>
-      <div className="space-y-6 max-h-60 overflow-y-auto pr-4">
+      <div className="space-y-6 max-h-60 overflow-y-auto pr-2">
         {budgets.map((budget) => (
           <Budget
             key={budget.id}

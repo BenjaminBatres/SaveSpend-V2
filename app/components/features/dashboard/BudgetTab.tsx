@@ -23,7 +23,7 @@ export default function BudgetTab() {
         addItem={addBudget}
       />
       <div className="flex flex-col xl:flex-row gap-4">
-        <BudgetPieChart />
+        <BudgetPieChart budgets={budgets} />
         <BudgetCategories budgets={budgets}/>
       </div>
       <div
@@ -46,7 +46,7 @@ export default function BudgetTab() {
         </div>
       </div>
 
-      <BudgetTip isOpen={isOpen} setIsOpen={() => setIsOpen(false)} />
+      <BudgetTip isOpen={isOpen} setIsOpen={() => setIsOpen(false)} setIsModalOpen={() => setIsModalOpen(true)} />
     </div>
   );
 }
