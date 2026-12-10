@@ -6,8 +6,9 @@ import { IoClose } from "react-icons/io5";
 interface IProps {
   isOpen: boolean;
   setIsOpen: () => void;
+  setIsModalOpen: () => void
 }
-export default function BudgetTip({ isOpen, setIsOpen }: IProps) {
+export default function BudgetTip({ isOpen, setIsOpen, setIsModalOpen }: IProps) {
   const [tipTitle, setTipTitle] = useState("");
   const [tipDesc, setTipDesc] = useState("");
   const [tipQuickPlan, setTipQuickPlanTip] = useState<string[]>([]);
@@ -103,7 +104,7 @@ export default function BudgetTip({ isOpen, setIsOpen }: IProps) {
             onClick={setIsOpen}
             className="absolute top-0 right-0 text-4xl text-Purple cursor-pointer"
           />
-          <button className="py-3 w-full bg-Purple rounded-xl text-white">
+          <button onClick={setIsModalOpen} className="py-3 w-full bg-Purple rounded-xl text-white cursor-pointer">
             Create Budget
           </button>
           <button
