@@ -1,12 +1,15 @@
+import Category from "@/app/components/ui/Category";
 import Frequency from "@/app/components/ui/Frequency";
 import ModalHeader from "@/app/components/ui/ModalHeader";
+import { selectPosition } from "@/app/consts/SelectMenuPosition";
+import Bill from "@/app/types/bill.types";
 import DatePicker from "@/components/ui/DatePicker";
-import { useState } from "react";
-import { FaFileAlt, FaRegFileAlt } from "react-icons/fa";
-import { FaCheck } from "react-icons/fa6";
+import { useEffect, useState } from "react";
+import { BsExclamationCircle } from "react-icons/bs";
+import { FaRegFileAlt } from "react-icons/fa";
 
 type FieldValues = {
-  bill: string;
+  name: string;
   amount: string;
 };
 
@@ -17,26 +20,38 @@ type InputField = {
   stateKey: keyof FieldValues;
   type: string;
 };
-
 interface IProps {
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  addBudget: (item: any) => void;
+  addBill: (item: any) => void;
 }
 
 export default function AddBillModal({
   isModalOpen,
   setIsModalOpen,
-  addBudget,
+  addBill,
 }: IProps) {
   const [date, setDate] = useState<Date>();
-  const [select, setSelect] = useState("Monthly");
+  const [select, setSelect] = useState<"Weekly" | "Monthly" | "Yearly">(
+    "Monthly",
+  );
+  const [categorySelect, setCategorySelect] =
+    useState<keyof typeof selectPosition>("Food");
+  const [message, setMessage] = useState("");
+  const [bill, setBill] = useState({
+    name: "",
+    amount: 0,
+    dueDate: date?.toLocaleDateString("en-CA") ?? "",
+    status: "upcoming",
+    category: categorySelect,
+    frequency: select,
+  });
   const inputFields: InputField[] = [
     {
       label: "Bill Name",
       id: "bill",
       placeholder: "e.g. Internet",
-      stateKey: "bill",
+      stateKey: "name",
       type: "text",
     },
     {
@@ -48,6 +63,62 @@ export default function AddBillModal({
     },
   ];
 
+  const handleInputChange = (stateKey: string, value: string) => {
+    setBill({
+      ...bill,
+      [stateKey]: stateKey === "name" ? value : Number(value),
+    });
+  };
+
+  const handleAddBill = () => {
+    setMessage("");
+
+    if (!bill.name) {
+      return setMessage("Please enter a bill name.");
+    }
+
+    if (bill.amount <= 0) {
+      return setMessage("Amount must be greater than $0.");
+    }
+
+    if (!date) {
+      return setMessage("Please select a date.");
+    }
+
+    const newBill: Omit<Bill, "id"> = {
+      name: bill.name.trim(),
+      amount: bill.amount,
+      frequency: select,
+      dueDate: date.toLocaleDateString("en-CA"),
+      status: "upcoming",
+      category: categorySelect,
+    };
+    addBill({
+      ...newBill,
+      id: crypto.randomUUID(),
+    });
+
+    setBill({
+      name: "",
+      amount: 0,
+      dueDate: date?.toLocaleDateString("en-CA") ?? "",
+      status: "upcoming",
+      category: categorySelect,
+      frequency: select,
+    });
+
+    setCategorySelect("Food");
+    setSelect("Monthly");
+    setDate(new Date());
+    setIsModalOpen(false);
+  };
+  useEffect(() => {
+    document.body.style.overflow = isModalOpen ? "hidden" : "auto";
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [isModalOpen]);
   return (
     <div
       className={`${isModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"} fixed inset-0 flex justify-center items-center z-50`}
@@ -65,28 +136,48 @@ export default function AddBillModal({
             title="Add Bill"
           />
           {inputFields.map((field) => (
-            <div key={field.id} className="flex justify-between items-center">
+            <div
+              key={field.id}
+              className="flex flex-col sm:flex-row justify-between sm:items-center"
+            >
               <label className="text-lg font-bold">{field.label}</label>
               <input
                 type={field.type}
-                min={10000}
+                value={bill[field.stateKey] || ""}
+                max={10000}
+                onKeyDown={(e) => {
+                  if (e.key === "-") {
+                    e.preventDefault();
+                  }
+                }}
+                onChange={(e) =>
+                  handleInputChange(field.stateKey, e.target.value)
+                }
                 className="border rounded-md py-2.5 px-3.5 outline-Purple"
                 placeholder={field.placeholder}
               />
             </div>
           ))}
-          <div className="flex justify-between items-center">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between">
+            <label className="text-lg font-semibold">Category</label>
+            <Category select={categorySelect} setSelect={setCategorySelect} />
+          </div>
+          <div className="flex flex-col sm:flex-row justify-between sm:items-center">
             <label className="text-lg font-semibold">Due Date</label>
-            <div className="w-61">
+            <div className="sm:w-61">
               <DatePicker date={date} setDate={setDate} />
             </div>
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between">
             <label className="text-lg font-semibold">Frequency</label>
             <Frequency select={select} setSelect={setSelect} />
           </div>
         </div>
-
+        {message && (
+          <p className="flex items-center gap-2 text-pink-500 text-sm">
+            <BsExclamationCircle /> {message}
+          </p>
+        )}
         <div className="grid grid-cols-2 gap-4">
           <button
             onClick={() => setIsModalOpen(false)}
@@ -95,7 +186,7 @@ export default function AddBillModal({
             Cancel
           </button>
           <button
-            // onClick={handleAddTransaction}
+            onClick={handleAddBill}
             className="bg-Purple rounded-xl py-3 font-medium text-white cursor-pointer"
           >
             Add Bill
