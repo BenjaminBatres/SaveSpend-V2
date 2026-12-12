@@ -10,32 +10,46 @@ interface TBills {
 }
 
 export default function BillsOverview({ demoBills }: TBills) {
+  const totalBills = demoBills.reduce(
+    (total, bill) => total + bill.amount,
+    0,
+  );
+
+  const upcomingBills = demoBills.filter(bill => bill.status === 'upcoming')
+  const overdueBills = demoBills.filter(bill => bill.status === 'overdue')
+  const paidBills = demoBills.filter(bill => bill.status === 'paid')
+
+  const totalPaidBills = paidBills.reduce(
+    (total, bill) => total + bill.amount,0
+  )
+
   const billsOverview = [
     {
       icon: <TbReceipt className="text-Purple" />,
       title: "Monthly bills",
-      amount: 1842.97,
-      desc: "Across 8 recurring bills",
+      amount: totalBills,
+      desc: `Across ${demoBills.length} recurring bills`,
     },
     {
       icon: <IoCalendarOutline className="text-Purple" />,
       title: "Upcoming",
-      billsAmount: 3,
+      billsAmount: upcomingBills.length,
       desc: "Bills due soon",
     },
     {
       icon: <FaRegCheckCircle className="text-Green" />,
       title: "Paid this monthly",
-      amount: 850,
+      amount: totalPaidBills,
       desc: "Payment completed",
     },
     {
       icon: <BsExclamationCircle className="text-pink-600" />,
       title: "Overdue",
-      billsAmount: 2,
+      billsAmount: overdueBills.length,
       desc: "Require attention",
     },
   ];
+
 
   const paid = demoBills.find((bill) => bill.status === "paid");
   const upcoming = demoBills.find((bill) => bill.status === "upcoming");
