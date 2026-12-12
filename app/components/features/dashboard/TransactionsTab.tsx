@@ -4,13 +4,14 @@ import { FiSearch } from "react-icons/fi";
 import TransactionFilters from "../../ui/TransactionFilters";
 import { demoTransactions } from "@/app/data/demo-transaction";
 import Transaction from "../../ui/Transaction";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { RiFilter2Fill } from "react-icons/ri";
 import { PiSortAscendingFill } from "react-icons/pi";
 import Transactions from "./Transactions";
 import AddTransactionModal from "./modals/AddTransactionModal";
 import DeleteTransactionModal from "./modals/DeleteTransactionModal";
 import { useDemoTransactions } from "@/app/hooks/use-demo-transactions";
+import Pagination from "../../ui/Pagination";
 
 export default function TransactionsTab() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -19,6 +20,16 @@ export default function TransactionsTab() {
   const [category, setCategory] = useState("All Categories");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedTransaction, setSelectedTransaction] = useState("");
+  const { transactions, deleteTransaction, addTransaction } =
+    useDemoTransactions();
+    const [postsPerPage, setPostsPerPage] = useState(10);
+    const [currentPage, setCurrentPage]: any = useState(1);
+    const lastPostIndex = currentPage * postsPerPage;
+    const firstPostIndex = lastPostIndex - postsPerPage;
+    const currentTransaction: any[] = transactions.slice(
+      firstPostIndex,
+      lastPostIndex,
+    );
   const categories = [
     "All Categories",
     "Food",
@@ -32,8 +43,6 @@ export default function TransactionsTab() {
     "Education",
   ];
 
-  const { transactions, deleteTransaction, addTransaction } =
-    useDemoTransactions();
 
   const sortByOptions = ["Latest", "A to Z", "Z to A", "Highest", "Lowest"];
   const tableTop = ["Date", "Description", "Category", "Amount"];
@@ -46,7 +55,7 @@ export default function TransactionsTab() {
 
   const highestAmount = (a: any, b: any) => b.amount - a.amount;
   const lowestAmount = (a: any, b: any) => a.amount - b.amount;
-  const filteredTransactions = demoTransactions.filter((transaction) =>
+  const filteredTransactions = transactions.filter((transaction) =>
     transaction.description
       .toLocaleLowerCase()
       .includes(searchTerm.toLowerCase()),
@@ -58,7 +67,7 @@ export default function TransactionsTab() {
   };
 
   return (
-    <div className="px-4 py-5 bg-white rounded-2xl space-y-4 min-h-screen">
+    <div className="px-4 py-5 bg-white rounded-2xl space-y-4">
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-y-3 justify-between">
         <div className="space-y-1.5">
           <h2 className="text-3xl font-semibold text-center sm:text-left">
@@ -154,8 +163,7 @@ export default function TransactionsTab() {
               {sortBy === "Latest" && (
                 <Transactions
                   handleEditClick={handleEditClick}
-                  demoTransactions={demoTransactions}
-                  transactions={transactions}
+                  transactions={currentTransaction}
                   setIsDeleteModalOpen={setIsDeleteModalOpen}
                   sortFunction={latestFirst}
                   category={category}
@@ -164,8 +172,7 @@ export default function TransactionsTab() {
               {sortBy === "A to Z" && (
                 <Transactions
                   handleEditClick={handleEditClick}
-                  demoTransactions={demoTransactions}
-                  transactions={transactions}
+                  transactions={currentTransaction}
                   setIsDeleteModalOpen={setIsDeleteModalOpen}
                   sortFunction={AToZ}
                   category={category}
@@ -174,8 +181,7 @@ export default function TransactionsTab() {
               {sortBy === "Z to A" && (
                 <Transactions
                   handleEditClick={handleEditClick}
-                  demoTransactions={demoTransactions}
-                  transactions={transactions}
+                  transactions={currentTransaction}
                   setIsDeleteModalOpen={setIsDeleteModalOpen}
                   sortFunction={ZToA}
                   category={category}
@@ -184,8 +190,7 @@ export default function TransactionsTab() {
               {sortBy === "Highest" && (
                 <Transactions
                   handleEditClick={handleEditClick}
-                  demoTransactions={demoTransactions}
-                  transactions={transactions}
+                  transactions={currentTransaction}
                   setIsDeleteModalOpen={setIsDeleteModalOpen}
                   sortFunction={highestAmount}
                   category={category}
@@ -194,8 +199,7 @@ export default function TransactionsTab() {
               {sortBy === "Lowest" && (
                 <Transactions
                   handleEditClick={handleEditClick}
-                  demoTransactions={demoTransactions}
-                  transactions={transactions}
+                  transactions={currentTransaction}
                   setIsDeleteModalOpen={setIsDeleteModalOpen}
                   sortFunction={lowestAmount}
                   category={category}
@@ -222,6 +226,15 @@ export default function TransactionsTab() {
           )}
         </tbody>
       </table>
+      {!searchTerm && (
+        <Pagination
+          postsPerPage={postsPerPage}
+          totalPosts={transactions.length}
+          setCurrentPage={setCurrentPage}
+          currentPage={currentPage}
+        />
+      )}
+      
     </div>
   );
 }
