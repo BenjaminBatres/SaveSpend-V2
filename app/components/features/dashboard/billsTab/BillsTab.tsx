@@ -1,12 +1,13 @@
 import { useState } from "react";
 import TabHeader from "../../../ui/TabHeader";
-import { Calendar } from "@/components/ui/calendar";
 import BillsOverview from "./BillsOverview";
 import { demoBills } from "@/app/data/demo-bills";
 import Bill from "@/app/components/ui/Bill";
+import { useDemoBills } from "@/app/hooks/use-demo-bills";
 
 export default function BillsTab() {
-  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { bills, addBill } = useDemoBills();
   const tableTop = [
     "Name",
     "Date",
@@ -22,17 +23,13 @@ export default function BillsTab() {
         title="Bills"
         desc="Keep track of your upcoming bills."
         buttonName="Add Bill"
+        isModalOpen={isModalOpen}
+        setIsModalOpen={setIsModalOpen}
+        addItem={addBill}
       />
+
       <div className="flex flex-col md:flex-row gap-4">
-        <BillsOverview />
-        <div className="md:w-1/2 lg:w-auto">
-          <Calendar
-            mode="single"
-            selected={date}
-            onSelect={setDate}
-            className="rounded-lg border shadow w-full lg:w-60 xl:w-90"
-          />
-        </div>
+        <BillsOverview demoBills={bills} />
       </div>
       <div className="text-2xl font-semibold">All Bills</div>
       <table className="w-full">
