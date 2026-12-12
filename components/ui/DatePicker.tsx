@@ -26,7 +26,7 @@ export default function DatePicker({ setDate, date }: IProps) {
           <Button
             variant={"outline"}
             data-empty={!date}
-            className="w-full h-12 pl-14 text-base relative justify-between text-left font-normal data-[empty=true]:text-muted-foreground cursor-pointer"
+            className="w-full h-12 pl-14 text-base relative justify-between text-left font-normal rounded-lg! data-[empty=true]:text-muted-foreground cursor-pointer"
           >
             {date ? format(date, "PPP") : <span>Pick a date</span>}
             <ChevronDownIcon data-icon="inline-end" className="size-5" />{" "}
