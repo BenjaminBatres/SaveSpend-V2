@@ -12,6 +12,7 @@ import AddTransactionModal from "./modals/AddTransactionModal";
 import DeleteTransactionModal from "./modals/DeleteTransactionModal";
 import { useDemoTransactions } from "@/app/hooks/use-demo-transactions";
 import Pagination from "../../ui/Pagination";
+import TabHeader from "../../ui/TabHeader";
 
 export default function TransactionsTab() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -22,14 +23,14 @@ export default function TransactionsTab() {
   const [selectedTransaction, setSelectedTransaction] = useState("");
   const { transactions, deleteTransaction, addTransaction } =
     useDemoTransactions();
-    const [postsPerPage, setPostsPerPage] = useState(10);
-    const [currentPage, setCurrentPage]: any = useState(1);
-    const lastPostIndex = currentPage * postsPerPage;
-    const firstPostIndex = lastPostIndex - postsPerPage;
-    const currentTransaction: any[] = transactions.slice(
-      firstPostIndex,
-      lastPostIndex,
-    );
+  const [postsPerPage, setPostsPerPage] = useState(10);
+  const [currentPage, setCurrentPage]: any = useState(1);
+  const lastPostIndex = currentPage * postsPerPage;
+  const firstPostIndex = lastPostIndex - postsPerPage;
+  const currentTransaction: any[] = transactions.slice(
+    firstPostIndex,
+    lastPostIndex,
+  );
   const categories = [
     "All Categories",
     "Food",
@@ -42,7 +43,6 @@ export default function TransactionsTab() {
     "Housing",
     "Education",
   ];
-
 
   const sortByOptions = ["Latest", "A to Z", "Z to A", "Highest", "Lowest"];
   const tableTop = ["Date", "Description", "Category", "Amount"];
@@ -68,46 +68,23 @@ export default function TransactionsTab() {
 
   return (
     <div className="px-4 py-5 bg-white rounded-2xl space-y-4">
-      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-y-3 justify-between">
-        <div className="space-y-1.5">
-          <h2 className="text-3xl font-semibold text-center sm:text-left">
-            Transactions
-          </h2>
-          <p className="text-Gray-purple text-[15px] sm:text-base text-center sm:text-left">
-            View and manage your transactions.
-          </p>
-        </div>
-        <div className="flex flex-col items-center sm:items-end gap-3">
-          <div className="flex items-center gap-4">
-            <div className="py-2 px-5 text-Purple uppercase font-semibold bg-[#efe5fe] rounded-full">
-              Demo mode
-            </div>
-            <div className="size-11 bg-[#efe5fe] rounded-full flex justify-center items-center text-Purple font-medium">
-              {demoUser.name.split("")[0]}
-            </div>
-          </div>
-          <button
-            onClick={() => setIsModalOpen(true)}
-            className="bg-Purple px-3 py-2 rounded-full text-white flex items-center gap-1.5 cursor-pointer"
-          >
-            <IoAddOutline className="text-2xl" /> Add Transaction
-          </button>
-          <AddTransactionModal
-            addTransaction={addTransaction}
-            isModalOpen={isModalOpen}
-            setIsModalOpen={setIsModalOpen}
-          />
-          {selectedTransaction && (
-            <DeleteTransactionModal
-            transactions={demoTransactions}
-              selectedTransaction={selectedTransaction}
-              isDeleteModalOpen={isDeleteModalOpen}
-              setIsDeleteModalOpen={setIsDeleteModalOpen}
-              onDelete={deleteTransaction}
-            />
-          )}
-        </div>
-      </div>
+      <TabHeader
+        title="Transactions"
+        desc="View and manage your transactions."
+        buttonName="Add Transaction"
+        addItem={addTransaction}
+        isModalOpen={isModalOpen}
+        setIsModalOpen={setIsModalOpen}
+      />
+      {selectedTransaction && (
+        <DeleteTransactionModal
+          transactions={demoTransactions}
+          selectedTransaction={selectedTransaction}
+          isDeleteModalOpen={isDeleteModalOpen}
+          setIsDeleteModalOpen={setIsDeleteModalOpen}
+          onDelete={deleteTransaction}
+        />
+      )}
 
       <div className="flex justify-between gap-2">
         <div className="flex items-center w-70">
@@ -234,7 +211,6 @@ export default function TransactionsTab() {
           currentPage={currentPage}
         />
       )}
-      
     </div>
   );
 }
