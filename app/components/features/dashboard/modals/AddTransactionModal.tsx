@@ -112,7 +112,7 @@ export default function AddTransactionModal({
               placeholder="Netflix"
             />
           </div>
-          <Category select={select} setSelect={setSelect} />
+          <Category isLabel={true} select={select} setSelect={setSelect} />
           <div className="flex flex-col gap-1">
             <label className="text-lg font-semibold">Amount</label>
             <input

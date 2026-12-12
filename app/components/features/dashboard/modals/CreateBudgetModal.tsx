@@ -123,7 +123,7 @@ export default function CreateBudgetModal({
             </p>
           </div>
         </div>
-        <Category select={select} setSelect={setSelect} />
+        <Category isLabel={true} select={select} setSelect={setSelect} />
         {inputFields.map((field) => (
           <div key={field.id} className="flex flex-col gap-1">
             <label className="text-lg font-semibold">{field.label}</label>
