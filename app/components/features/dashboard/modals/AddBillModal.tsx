@@ -1,0 +1,107 @@
+import Frequency from "@/app/components/ui/Frequency";
+import ModalHeader from "@/app/components/ui/ModalHeader";
+import DatePicker from "@/components/ui/DatePicker";
+import { useState } from "react";
+import { FaFileAlt, FaRegFileAlt } from "react-icons/fa";
+import { FaCheck } from "react-icons/fa6";
+
+type FieldValues = {
+  bill: string;
+  amount: string;
+};
+
+type InputField = {
+  id: string;
+  label: string;
+  placeholder: string;
+  stateKey: keyof FieldValues;
+  type: string;
+};
+
+interface IProps {
+  isModalOpen: boolean;
+  setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  addBudget: (item: any) => void;
+}
+
+export default function AddBillModal({
+  isModalOpen,
+  setIsModalOpen,
+  addBudget,
+}: IProps) {
+  const [date, setDate] = useState<Date>();
+  const [select, setSelect] = useState("Monthly");
+  const inputFields: InputField[] = [
+    {
+      label: "Bill Name",
+      id: "bill",
+      placeholder: "e.g. Internet",
+      stateKey: "bill",
+      type: "text",
+    },
+    {
+      label: "Amount",
+      id: "amount",
+      placeholder: "$ 0.00",
+      stateKey: "amount",
+      type: "number",
+    },
+  ];
+
+  return (
+    <div
+      className={`${isModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"} fixed inset-0 flex justify-center items-center z-50`}
+    >
+      <div
+        onClick={() => setIsModalOpen(false)}
+        className="bg-black/30 fixed inset-0 z-50"
+      />
+      <div className="bg-white w-[93%] sm:w-140 py-6 px-4 sm:p-6 z-50 rounded-2xl relative space-y-6">
+        <div className="space-y-4">
+          <ModalHeader
+            icon={<FaRegFileAlt />}
+            desc="Track a recurring bill or upcoming payment."
+            setIsModalOpen={setIsModalOpen}
+            title="Add Bill"
+          />
+          {inputFields.map((field) => (
+            <div key={field.id} className="flex justify-between items-center">
+              <label className="text-lg font-bold">{field.label}</label>
+              <input
+                type={field.type}
+                min={10000}
+                className="border rounded-md py-2.5 px-3.5 outline-Purple"
+                placeholder={field.placeholder}
+              />
+            </div>
+          ))}
+          <div className="flex justify-between items-center">
+            <label className="text-lg font-semibold">Due Date</label>
+            <div className="w-61">
+              <DatePicker date={date} setDate={setDate} />
+            </div>
+          </div>
+          <div className="flex items-center justify-between">
+            <label className="text-lg font-semibold">Frequency</label>
+            <Frequency select={select} setSelect={setSelect} />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <button
+            onClick={() => setIsModalOpen(false)}
+            className="border rounded-xl py-3 font-semibold text-Purple cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            // onClick={handleAddTransaction}
+            className="bg-Purple rounded-xl py-3 font-medium text-white cursor-pointer"
+          >
+            Add Bill
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
