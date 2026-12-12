@@ -16,7 +16,9 @@ export default function BudgetPieChart({ budgets }: IProps) {
   const percentage = Math.round((totalSpent / totalBudget) * 100);
   const remaining = Math.max(totalBudget - totalSpent, 0);
   const formatAmount = (amount: number) => {
-    return amount >= 10000 ? `${(amount / 1000).toFixed(0)}k` : amount.toLocaleString();
+    return amount >= 10000
+      ? `${(amount / 1000).toFixed(0)}k`
+      : amount.toLocaleString();
   };
   const data = [
     {
