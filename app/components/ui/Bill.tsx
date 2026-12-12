@@ -52,6 +52,7 @@ export default function Bill({
             {new Date(dueDate).toLocaleDateString("en-US", {
               day: "numeric",
               month: "short",
+              timeZone: 'UTC'
             })}
           </div>
         </div>
@@ -62,6 +63,7 @@ export default function Bill({
           {new Date(dueDate).toLocaleDateString("en-US", {
             day: "numeric",
             month: "short",
+            timeZone: 'UTC'
           })}
         </div>
         <div className="md:hidden">{category}</div>
@@ -71,12 +73,23 @@ export default function Bill({
       {/* Amount */}
       <td className="font-semibold pl-5 text-right md:text-left space-y-1">
         <div className="md:hidden capitalize text-lg">{frequency}</div>
-        <span className="text-[#E05252] font-semibold">
+        {status === "paid" ? (
+          <span
+            className='text-[#E05252] font-semibold'
+          >
             {new Intl.NumberFormat("en-US", {
               style: "currency",
               currency: "USD",
             }).format(amount * -1)}
           </span>
+        ) : (
+          <span className="font-semibold">
+            {new Intl.NumberFormat("en-US", {
+              style: "currency",
+              currency: "USD",
+            }).format(amount)}
+          </span>
+        )}
         <div className="sm:hidden font-normal text-sm text-zinc-500">
           {category}
         </div>
