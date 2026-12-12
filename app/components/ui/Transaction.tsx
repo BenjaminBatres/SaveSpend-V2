@@ -27,6 +27,7 @@ export default function Transaction({
           year: "numeric",
           day: "numeric",
           month: "short",
+          timeZone: 'UTC'
         })}
       </td>
       {/* Description */}
@@ -77,6 +78,7 @@ export default function Transaction({
               year: "numeric",
               day: "numeric",
               month: "short",
+              timeZone: 'UTC'
             })}
           </span>
 
