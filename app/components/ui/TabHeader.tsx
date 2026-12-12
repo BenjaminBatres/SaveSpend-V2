@@ -2,6 +2,7 @@ import { demoUser } from "@/app/data/demo-data";
 import { IoAddOutline } from "react-icons/io5";
 import CreateBudgetModal from "../features/dashboard/modals/CreateBudgetModal";
 import AddBillModal from "../features/dashboard/modals/AddBillModal";
+import AddTransactionModal from "../features/dashboard/modals/AddTransactionModal";
 
 interface IProps {
   title: string;
@@ -45,6 +46,13 @@ export default function TabHeader({
         >
           <IoAddOutline className="text-2xl" /> {buttonName}
         </button>
+        {buttonName === "Add Transaction" && (
+          <AddTransactionModal
+            isModalOpen={isModalOpen}
+            setIsModalOpen={setIsModalOpen}
+            addTransaction={addItem}
+          />
+        )}
         {buttonName === "Create Budget" && (
           <CreateBudgetModal
             isModalOpen={isModalOpen}
@@ -56,7 +64,7 @@ export default function TabHeader({
           <AddBillModal
             isModalOpen={isModalOpen}
             setIsModalOpen={setIsModalOpen}
-            addBudget={addItem}
+            addBill={addItem}
           />
         )}
       </div>
