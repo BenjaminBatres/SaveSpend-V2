@@ -2,14 +2,16 @@ import React, { useState } from "react";
 import { FaChevronDown } from "react-icons/fa6";
 import { FiRefreshCw } from "react-icons/fi";
 
+type Frequencies = {
+  frequency: "Monthly"| "Yearly" | "Weekly"
+}
 interface IProps {
   select: string;
-  setSelect: React.Dispatch<React.SetStateAction<string>>;
+  setSelect: React.Dispatch<React.SetStateAction<"Monthly"| "Yearly" | "Weekly">>;
 }
-
 export default function Frequency({ select, setSelect }: IProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const frequencies = ["Monthly", "Yearly", "Weekly"];
+  const frequencies: Frequencies["frequency"][] = ["Monthly", "Yearly", "Weekly"];
 
   const handleSelect = (id: number) => {
     setIsOpen(false);
@@ -21,7 +23,7 @@ export default function Frequency({ select, setSelect }: IProps) {
         onClick={() => setIsOpen(!isOpen)}
         className="w-61 flex justify-between items-center border rounded-lg pl-5 px-3.5 py-2.5 cursor-pointer relative"
       >
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-5">
           <FiRefreshCw className="text-lg" />
           <span className="font-medium">{select}</span>
         </div>
