@@ -53,7 +53,7 @@ export default function DemoDashboard() {
       />
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} tabs={tabs} />
       <main
-        className={`bg-[#f3f0fe] pt-4 pb-29 px-4 lg:py-4 lg:ml-65 relative`}
+        className={`bg-[#f3f0fe] pt-4 pb-29 px-4 lg:py-4 lg:ml-65 relative min-h-screen`}
       >
         {activeTab === "Overview" && <OverviewTab />}
         {activeTab === "Transactions" && <TransactionsTab />}
