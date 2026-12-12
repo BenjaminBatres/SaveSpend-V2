@@ -1,13 +1,18 @@
 import { useState } from "react";
 import TabHeader from "../../../ui/TabHeader";
 import BillsOverview from "./BillsOverview";
-import { demoBills } from "@/app/data/demo-bills";
 import Bill from "@/app/components/ui/Bill";
 import { useDemoBills } from "@/app/hooks/use-demo-bills";
+import Pagination from "@/app/components/ui/Pagination";
 
 export default function BillsTab() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { bills, addBill } = useDemoBills();
+  const [postsPerPage, setPostsPerPage] = useState(6);
+  const [currentPage, setCurrentPage]: any = useState(1);
+  const lastPostIndex = currentPage * postsPerPage;
+  const firstPostIndex = lastPostIndex - postsPerPage;
+  const currentTransaction: any[] = bills.slice(firstPostIndex, lastPostIndex);
   const tableTop = [
     "Name",
     "Date",
@@ -46,7 +51,7 @@ export default function BillsTab() {
           </tr>
         </thead>
         <tbody>
-          {demoBills.map((bill) => (
+          {currentTransaction.map((bill) => (
             <Bill
               key={bill.id}
               name={bill.name}
@@ -59,6 +64,12 @@ export default function BillsTab() {
           ))}
         </tbody>
       </table>
+      <Pagination
+        postsPerPage={postsPerPage}
+        totalPosts={bills.length}
+        setCurrentPage={setCurrentPage}
+        currentPage={currentPage}
+      />
     </div>
   );
 }
