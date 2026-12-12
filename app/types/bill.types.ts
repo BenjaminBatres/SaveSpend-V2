@@ -4,7 +4,7 @@ type Bill = {
   amount: number;
   category: string;
   dueDate: string;
-  frequency: "weekly" | "monthly" | "yearly";
+  frequency: "Weekly" | "Monthly" | "Yearly";
   status: "upcoming" | "paid" | "overdue";
   lastPaidDate?: string;
   reminderDays?: number;
