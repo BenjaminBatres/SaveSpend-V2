@@ -1,4 +1,3 @@
-
 import type Bill from "@/app/types/bill.types";
 import { addDays, getDateInCurrentMonth } from "@/lib/bill.utils";
 
@@ -9,7 +8,7 @@ export const demoBills: Bill[] = [
     amount: 1200,
     category: "Housing",
     dueDate: getDateInCurrentMonth(1),
-    frequency: "monthly",
+    frequency: "Monthly",
     status: "paid",
   },
   {
@@ -18,7 +17,7 @@ export const demoBills: Bill[] = [
     amount: 15.99,
     category: "Entertainment",
     dueDate: getDateInCurrentMonth(15),
-    frequency: "monthly",
+    frequency: "Monthly",
     status: "paid",
   },
   {
@@ -27,7 +26,7 @@ export const demoBills: Bill[] = [
     amount: 11.99,
     category: "Entertainment",
     dueDate: getDateInCurrentMonth(18),
-    frequency: "monthly",
+    frequency: "Monthly",
     status: "paid",
   },
   {
@@ -36,7 +35,7 @@ export const demoBills: Bill[] = [
     amount: 35,
     category: "Health",
     dueDate: getDateInCurrentMonth(20),
-    frequency: "monthly",
+    frequency: "Monthly",
     status: "paid",
   },
   {
@@ -45,7 +44,7 @@ export const demoBills: Bill[] = [
     amount: 55,
     category: "Utilities",
     dueDate: getDateInCurrentMonth(25),
-    frequency: "monthly",
+    frequency: "Monthly",
     status: "paid",
   },
   {
@@ -54,7 +53,7 @@ export const demoBills: Bill[] = [
     amount: 95,
     category: "Utilities",
     dueDate: addDays(2),
-    frequency: "monthly",
+    frequency: "Monthly",
     status: "upcoming",
   },
   {
@@ -63,7 +62,7 @@ export const demoBills: Bill[] = [
     amount: 65,
     category: "Utilities",
     dueDate: addDays(4),
-    frequency: "monthly",
+    frequency: "Monthly",
     status: "upcoming",
   },
   {
@@ -72,7 +71,7 @@ export const demoBills: Bill[] = [
     amount: 135,
     category: "Transportation",
     dueDate: addDays(7),
-    frequency: "monthly",
+    frequency: "Monthly",
     status: "upcoming",
   },
   {
@@ -81,7 +80,7 @@ export const demoBills: Bill[] = [
     amount: 320,
     category: "Transportation",
     dueDate: addDays(10),
-    frequency: "monthly",
+    frequency: "Monthly",
     status: "upcoming",
   },
   {
@@ -90,7 +89,7 @@ export const demoBills: Bill[] = [
     amount: 48,
     category: "Utilities",
     dueDate: addDays(-3),
-    frequency: "monthly",
+    frequency: "Monthly",
     status: "overdue",
   },
   {
@@ -99,7 +98,7 @@ export const demoBills: Bill[] = [
     amount: 22.99,
     category: "Education",
     dueDate: addDays(-5),
-    frequency: "monthly",
+    frequency: "Monthly",
     status: "overdue",
   },
   {
@@ -108,7 +107,7 @@ export const demoBills: Bill[] = [
     amount: 180,
     category: "Transportation",
     dueDate: addDays(15),
-    frequency: "yearly",
+    frequency: "Yearly",
     status: "upcoming",
   },
 ];
