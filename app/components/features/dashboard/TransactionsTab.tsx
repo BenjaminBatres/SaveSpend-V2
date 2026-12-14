@@ -1,14 +1,10 @@
-import { demoUser } from "@/app/data/demo-data";
-import { IoAddOutline } from "react-icons/io5";
 import { FiSearch } from "react-icons/fi";
 import TransactionFilters from "../../ui/TransactionFilters";
-import { demoTransactions } from "@/app/data/demo-transaction";
 import Transaction from "../../ui/Transaction";
 import { useState } from "react";
 import { RiFilter2Fill } from "react-icons/ri";
 import { PiSortAscendingFill } from "react-icons/pi";
 import Transactions from "./Transactions";
-import AddTransactionModal from "./modals/AddTransactionModal";
 import DeleteTransactionModal from "./modals/DeleteTransactionModal";
 import { useDemoTransactions } from "@/app/hooks/use-demo-transactions";
 import Pagination from "../../ui/Pagination";
@@ -78,7 +74,7 @@ export default function TransactionsTab() {
       />
       {selectedTransaction && (
         <DeleteTransactionModal
-          transactions={demoTransactions}
+          transactions={currentTransaction}
           selectedTransaction={selectedTransaction}
           isDeleteModalOpen={isDeleteModalOpen}
           setIsDeleteModalOpen={setIsDeleteModalOpen}
