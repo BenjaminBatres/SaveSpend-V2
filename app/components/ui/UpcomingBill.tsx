@@ -1,27 +1,21 @@
 import { billCategories } from "@/app/data/bill-categories";
-
+import { getBillStatus } from "@/lib/bill.utils";
 interface IBill {
   name?: string;
   category?: string;
+  dueDate: string;
   status?: string;
-  dueDate: number;
 }
+
 export default function UpcomingBill({
   name,
   category,
   dueDate,
   status,
 }: IBill) {
-  const todaysDate = new Date().toISOString().split("T")[0];
-  const addDays = (dateString: string, days: number) => {
-    const date = new Date(dateString + "T00:00:00");
-    date.setDate(date.getDate() + days);
-
-    return date.toISOString().split("T")[0];
-  };
   const billCategory = billCategories.find((bill) => bill?.name === category);
-
-  const getBillStatus = (status?: string) => {
+  const billStatus = getBillStatus(dueDate, status);
+  const getBillStatusBadge = (status?: string) => {
     if (status === "paid") {
       return "bg-[#E5F7EE] text-Green";
     }
@@ -30,6 +24,9 @@ export default function UpcomingBill({
     }
     if (status === "overdue") {
       return "bg-[#FDEBEC] text-[#d75b1d]";
+    }
+    if (status === "due today") {
+      return "bg-[#FFF6D9] text-[#A47A18]";
     }
   };
   return (
@@ -42,20 +39,19 @@ export default function UpcomingBill({
           <h3 className="font-medium">{name}</h3>
           <span className="text-[15px] text-Gray-purple">
             {category} &middot; Due{" "}
-            {new Date(addDays(todaysDate, dueDate)).toLocaleDateString(
-              "en-US",
-              {
-                day: "numeric",
-                month: "short",
-              },
-            )}
+            {new Date(dueDate).toLocaleDateString("en-US", {
+              year: "numeric",
+              day: "numeric",
+              month: "short",
+              timeZone: "UTC",
+            })}
           </span>
         </div>
       </div>
       <div
-        className={`py-0.5 px-3 text-sm font-medium capitalize ${getBillStatus(status)} rounded-full`}
+        className={`py-0.5 px-3 text-sm font-medium capitalize ${getBillStatusBadge(billStatus)} rounded-full`}
       >
-        {status}
+        {billStatus}
       </div>
     </div>
   );

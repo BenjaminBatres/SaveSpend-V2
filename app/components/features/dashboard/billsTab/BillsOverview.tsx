@@ -10,18 +10,35 @@ interface TBills {
 }
 
 export default function BillsOverview({ demoBills }: TBills) {
-  const totalBills = demoBills.reduce(
+  const totalBills = demoBills.reduce((total, bill) => total + bill.amount, 0);
+
+  const allUpcomingBills = demoBills.filter(
+    (bill) => bill.status === "upcoming",
+  );
+  const overdueBills = demoBills.filter((bill) => bill.status === "overdue");
+  const paidBills = demoBills.filter((bill) => bill.status === "paid");
+
+  const totalPaidBills = paidBills.reduce(
     (total, bill) => total + bill.amount,
     0,
   );
 
-  const upcomingBills = demoBills.filter(bill => bill.status === 'upcoming')
-  const overdueBills = demoBills.filter(bill => bill.status === 'overdue')
-  const paidBills = demoBills.filter(bill => bill.status === 'paid')
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
 
-  const totalPaidBills = paidBills.reduce(
-    (total, bill) => total + bill.amount,0
-  )
+  const nextSevenDays = new Date(today);
+  nextSevenDays.setDate(today.getDate() + 7);
+  const upcomingBills = demoBills.filter((bill) => {
+    const dueDate = new Date(`${bill.dueDate}T00:00:00`);
+
+    return (
+      bill.status !== "paid" && dueDate >= today && dueDate <= nextSevenDays
+    );
+  });
+
+  const sortedUpcomingBills = [...upcomingBills].sort(
+    (a, b) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime(),
+  );
 
   const billsOverview = [
     {
@@ -33,7 +50,7 @@ export default function BillsOverview({ demoBills }: TBills) {
     {
       icon: <IoCalendarOutline className="text-Purple" />,
       title: "Upcoming",
-      billsAmount: upcomingBills.length,
+      billsAmount: allUpcomingBills.length,
       desc: "Bills due soon",
     },
     {
@@ -49,11 +66,6 @@ export default function BillsOverview({ demoBills }: TBills) {
       desc: "Require attention",
     },
   ];
-
-
-  const paid = demoBills.find((bill) => bill.status === "paid");
-  const upcoming = demoBills.find((bill) => bill.status === "upcoming");
-  const overdue = demoBills.find((bill) => bill.status === "overdue");
 
   return (
     <div className="space-y-4 w-full">
@@ -84,24 +96,15 @@ export default function BillsOverview({ demoBills }: TBills) {
       <div className="px-3 py-4 shadow rounded-2xl space-y-3.5">
         <h2 className="font-semibold text-lg">Upcoming payments</h2>
         <div className="space-y-3">
-          <UpcomingBill
-            category={paid?.category}
-            name={paid?.name}
-            dueDate={3}
-            status={paid?.status}
-          />
-          <UpcomingBill
-            category={upcoming?.category}
-            name={upcoming?.name}
-            dueDate={5}
-            status={upcoming?.status}
-          />
-          <UpcomingBill
-            category={overdue?.category}
-            name={overdue?.name}
-            dueDate={-7}
-            status={overdue?.status}
-          />
+          {sortedUpcomingBills.slice(0, 3).map((bill) => (
+            <UpcomingBill
+              key={bill.id}
+              category={bill.category}
+              name={bill.name}
+              dueDate={bill.dueDate}
+              status={bill.status}
+            />
+          ))}
         </div>
       </div>
     </div>
