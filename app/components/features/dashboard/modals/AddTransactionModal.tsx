@@ -116,8 +116,7 @@ export default function AddTransactionModal({
           <div className="flex flex-col gap-1">
             <label className="text-lg font-semibold">Amount</label>
             <input
-              value={transaction.amount}
-              min={1}
+              value={transaction.amount || ''}
               onKeyDown={(e) => {
                 if (e.key === "-" || e.key === "e") {
                   e.preventDefault();
