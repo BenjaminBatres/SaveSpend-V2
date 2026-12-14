@@ -29,19 +29,26 @@ export function getDateInCurrentMonth(day: number) {
   return date.toLocaleDateString("en-CA");
 }
 
-
-export function getBillStatus(bill: Bill) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const dueDate = new Date(`${bill.dueDate}T00:00:00`);
-
-  if (bill.status === "paid") {
+export function getBillStatus( dueDate: string, status?: string) {
+  // Paid bills should always remain paid.
+  if (status === "paid") {
     return "paid";
   }
 
-  if (dueDate < today) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  // Avoid timezone-related date issues.
+  const [year, month, day] = dueDate.split("-").map(Number);
+
+  const due = new Date(year, month - 1, day);
+
+  if (due.getTime() < today.getTime()) {
     return "overdue";
+  }
+
+  if (due.getTime() === today.getTime()) {
+    return "due today";
   }
 
   return "upcoming";
