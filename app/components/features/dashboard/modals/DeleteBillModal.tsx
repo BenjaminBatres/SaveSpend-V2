@@ -77,6 +77,7 @@ export default function DeleteBillModal({
                     year: "numeric",
                     day: "numeric",
                     month: "short",
+                    timeZone: "UTC",
                   })}
                 </p>
               </div>
