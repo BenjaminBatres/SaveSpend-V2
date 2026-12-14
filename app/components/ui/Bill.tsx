@@ -1,15 +1,15 @@
 import { billCategories } from "@/app/data/bill-categories";
 import { BsThreeDotsVertical } from "react-icons/bs";
-
+import { getBillStatus } from "@/lib/bill.utils";
 type TBill = {
-  id: string
+  id: string;
   name: string;
   amount: number;
   category: string;
   dueDate: string;
   frequency: string;
   status: string;
-   handleEditClick: (id: string) => void;
+  handleEditClick: (id: string) => void;
 };
 
 export default function Bill({
@@ -20,11 +20,11 @@ export default function Bill({
   frequency,
   name,
   status,
-  handleEditClick
+  handleEditClick,
 }: TBill) {
   const billCategory = billCategories.find((bill) => bill?.name === category);
-
-  const getBillStatus = (status?: string) => {
+  const billStatus = getBillStatus(dueDate, status);
+  const getBillStatusBadge = (status?: string) => {
     if (status === "paid") {
       return "bg-[#E5F7EE] text-Green";
     }
@@ -33,6 +33,9 @@ export default function Bill({
     }
     if (status === "overdue") {
       return "bg-[#FDEBEC] text-[#d75b1d]";
+    }
+    if (status === "due today") {
+      return "bg-[#FFF6D9] text-[#A47A18]";
     }
   };
 
@@ -49,15 +52,15 @@ export default function Bill({
         {/* Status */}
         <div className="flex items-center gap-2">
           <div
-            className={`md:hidden py-0.5 px-3 w-fit rounded-full font-medium capitalize ${getBillStatus(status)}`}
+            className={`md:hidden py-0.5 px-3 w-fit rounded-full font-medium capitalize ${getBillStatusBadge(billStatus)}`}
           >
-            {status}
+            {billStatus}
           </div>
           <div className="sm:hidden text-sm text-zinc-500">
             {new Date(dueDate).toLocaleDateString("en-US", {
               day: "numeric",
               month: "short",
-              timeZone: 'UTC'
+              timeZone: "UTC",
             })}
           </div>
         </div>
@@ -68,7 +71,7 @@ export default function Bill({
           {new Date(dueDate).toLocaleDateString("en-US", {
             day: "numeric",
             month: "short",
-            timeZone: 'UTC'
+            timeZone: "UTC",
           })}
         </div>
         <div className="md:hidden">{category}</div>
@@ -80,9 +83,7 @@ export default function Bill({
         <BsThreeDotsVertical className="absolute -right-2 top-12 text-2xl md:hidden" />
         <div className="md:hidden capitalize text-lg">{frequency}</div>
         {status === "paid" ? (
-          <span
-            className='text-[#E05252] font-semibold'
-          >
+          <span className="text-[#E05252] font-semibold">
             {new Intl.NumberFormat("en-US", {
               style: "currency",
               currency: "USD",
@@ -107,9 +108,9 @@ export default function Bill({
       {/* Status */}
       <td className="hidden md:table-cell pl-5 relative">
         <div
-          className={`py-0.5 px-3 w-fit rounded-full font-medium capitalize ${getBillStatus(status)}`}
+          className={`py-0.5 px-3 w-fit rounded-full font-medium capitalize ${getBillStatusBadge(billStatus)}`}
         >
-          {status}
+          {billStatus}
         </div>
         <BsThreeDotsVertical className="absolute -right-3 xl:right-0 top-9.5 text-[22px]" />
       </td>
