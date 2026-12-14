@@ -1,21 +1,26 @@
 import { billCategories } from "@/app/data/bill-categories";
+import { BsThreeDotsVertical } from "react-icons/bs";
 
 type TBill = {
+  id: string
   name: string;
   amount: number;
   category: string;
   dueDate: string;
   frequency: string;
   status: string;
+   handleEditClick: (id: string) => void;
 };
 
 export default function Bill({
+  id,
   amount,
   category,
   dueDate,
   frequency,
   name,
   status,
+  handleEditClick
 }: TBill) {
   const billCategory = billCategories.find((bill) => bill?.name === category);
 
@@ -32,7 +37,7 @@ export default function Bill({
   };
 
   return (
-    <tr className="border-b">
+    <tr className="border-b cursor-pointer" onClick={() => handleEditClick(id)}>
       {/* Name */}
       <td className="py-5 font-medium flex flex-col gap-2">
         <div className="flex items-center gap-2">
@@ -71,7 +76,8 @@ export default function Bill({
       {/* Category */}
       <td className="hidden md:table-cell font-medium pl-5">{category}</td>
       {/* Amount */}
-      <td className="font-semibold pl-5 text-right md:text-left space-y-1">
+      <td className="font-semibold pl-5 text-right md:text-left relative pr-5 md:pr-0">
+        <BsThreeDotsVertical className="absolute -right-2 top-12 text-2xl md:hidden" />
         <div className="md:hidden capitalize text-lg">{frequency}</div>
         {status === "paid" ? (
           <span
@@ -99,12 +105,13 @@ export default function Bill({
         {frequency}
       </td>
       {/* Status */}
-      <td className="hidden md:table-cell pl-5">
+      <td className="hidden md:table-cell pl-5 relative">
         <div
           className={`py-0.5 px-3 w-fit rounded-full font-medium capitalize ${getBillStatus(status)}`}
         >
           {status}
         </div>
+        <BsThreeDotsVertical className="absolute right-0 top-9.5 text-[22px]" />
       </td>
     </tr>
   );
