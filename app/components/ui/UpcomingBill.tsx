@@ -37,15 +37,16 @@ export default function UpcomingBill({
         </div>
         <div>
           <h3 className="font-medium">{name}</h3>
-          <span className="text-[15px] text-Gray-purple">
-            {category} &middot; Due{" "}
+          <p className="text-[15px] text-Gray-purple">{category} &middot;</p>
+          <p className="text-sm text-Gray-purple">
+            Due{" "}
             {new Date(dueDate).toLocaleDateString("en-US", {
               year: "numeric",
               day: "numeric",
               month: "short",
               timeZone: "UTC",
             })}
-          </span>
+          </p>
         </div>
       </div>
       <div
