@@ -4,11 +4,14 @@ import BillsOverview from "./BillsOverview";
 import Bill from "@/app/components/ui/Bill";
 import { useDemoBills } from "@/app/hooks/use-demo-bills";
 import Pagination from "@/app/components/ui/Pagination";
+import DeleteBillModal from "../modals/DeleteBillModal";
 
 export default function BillsTab() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { bills, addBill } = useDemoBills();
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const { bills, addBill, deleteBill } = useDemoBills();
   const [postsPerPage, setPostsPerPage] = useState(6);
+  const [selectedBill, setSelectedBill] = useState("");
   const [currentPage, setCurrentPage]: any = useState(1);
   const lastPostIndex = currentPage * postsPerPage;
   const firstPostIndex = lastPostIndex - postsPerPage;
@@ -22,6 +25,11 @@ export default function BillsTab() {
     "Status",
   ];
 
+  const handleEditClick = (id: string) => {
+    setSelectedBill(id);
+    setIsDeleteModalOpen(true);
+  };
+
   return (
     <div className="px-4 py-5 bg-white rounded-2xl space-y-4 sm:space-y-3">
       <TabHeader
@@ -32,6 +40,15 @@ export default function BillsTab() {
         setIsModalOpen={setIsModalOpen}
         addItem={addBill}
       />
+      {selectedBill && (
+        <DeleteBillModal
+          selectedBill={selectedBill}
+          bills={bills}
+          isDeleteModalOpen={isDeleteModalOpen}
+          setIsDeleteModalOpen={setIsDeleteModalOpen}
+          onDelete={deleteBill}
+        />
+      )}
 
       <div className="flex flex-col md:flex-row gap-4">
         <BillsOverview demoBills={bills} />
@@ -54,12 +71,14 @@ export default function BillsTab() {
           {currentTransaction.map((bill) => (
             <Bill
               key={bill.id}
+              id={bill.id}
               name={bill.name}
               category={bill.category}
               dueDate={bill.dueDate}
               amount={bill.amount}
               frequency={bill.frequency}
               status={bill.status}
+              handleEditClick={handleEditClick}
             />
           ))}
         </tbody>
