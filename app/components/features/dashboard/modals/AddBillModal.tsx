@@ -1,3 +1,4 @@
+import { getBillStatus } from "@/lib/bill.utils";
 import Category from "@/app/components/ui/Category";
 import Frequency from "@/app/components/ui/Frequency";
 import ModalHeader from "@/app/components/ui/ModalHeader";
@@ -42,7 +43,7 @@ export default function AddBillModal({
     name: "",
     amount: 0,
     dueDate: date?.toLocaleDateString("en-CA") ?? "",
-    status: "upcoming",
+    status: "",
     category: categorySelect,
     frequency: select,
   });
@@ -90,7 +91,7 @@ export default function AddBillModal({
       amount: bill.amount,
       frequency: select,
       dueDate: date.toLocaleDateString("en-CA"),
-      status: "upcoming",
+      status: getBillStatus(date.toLocaleDateString("en-CA")),
       category: categorySelect,
     };
     addBill({
