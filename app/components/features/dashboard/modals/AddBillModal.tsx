@@ -81,6 +81,10 @@ export default function AddBillModal({
     if (bill.amount <= 0) {
       return setMessage("Amount must be greater than $0.");
     }
+    
+    if (bill.amount >= 10000) {
+      return setMessage("Amount must be greater than $10,000.");
+    }
 
     if (!date) {
       return setMessage("Please select a date.");
@@ -145,7 +149,6 @@ export default function AddBillModal({
               <input
                 type={field.type}
                 value={bill[field.stateKey] || ""}
-                max={10000}
                 onKeyDown={(e) => {
                   if (e.key === "-") {
                     e.preventDefault();

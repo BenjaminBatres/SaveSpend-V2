@@ -39,6 +39,10 @@ export default function AddTransactionModal({
       return setMessage("Amount must be greater than $0.");
     }
 
+    if (transaction.amount >= 10000) {
+      return setMessage("Amount must be greater than $10,000.");
+    }
+
     if (!date) {
       return setMessage("Please select a date.");
     }
@@ -128,6 +132,7 @@ export default function AddTransactionModal({
                   amount: Number(e.target.value),
                 }))
               }
+              max={10000}
               type="number"
               className="border rounded-lg px-3 py-2 outline-Purple"
               placeholder="e.g. 50.00"
