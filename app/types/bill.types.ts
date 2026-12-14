@@ -5,9 +5,9 @@ type Bill = {
   category: string;
   dueDate: string;
   frequency: "Weekly" | "Monthly" | "Yearly";
-  status: "upcoming" | "paid" | "overdue";
+  status: "upcoming" | "due today" | "overdue" | "paid";
   lastPaidDate?: string;
   reminderDays?: number;
 };
 
-export default Bill
+export default Bill;
