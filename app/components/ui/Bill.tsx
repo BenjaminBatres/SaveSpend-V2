@@ -111,7 +111,7 @@ export default function Bill({
         >
           {status}
         </div>
-        <BsThreeDotsVertical className="absolute right-0 top-9.5 text-[22px]" />
+        <BsThreeDotsVertical className="absolute -right-3 xl:right-0 top-9.5 text-[22px]" />
       </td>
     </tr>
   );
