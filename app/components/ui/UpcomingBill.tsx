@@ -5,18 +5,19 @@ interface IBill {
   category?: string;
   dueDate: string;
   status?: string;
+  isPaid: boolean;
 }
 
 export default function UpcomingBill({
   name,
   category,
   dueDate,
-  status,
+  isPaid,
 }: IBill) {
   const billCategory = billCategories.find((bill) => bill?.name === category);
-  const billStatus = getBillStatus(dueDate, status);
+  const billStatus = getBillStatus(dueDate, isPaid);
   const getBillStatusBadge = (status?: string) => {
-    if (status === "paid") {
+    if (status === "paid" || isPaid) {
       return "bg-[#E5F7EE] text-Green";
     }
     if (status === "upcoming") {
@@ -39,7 +40,7 @@ export default function UpcomingBill({
           <h3 className="font-medium">{name}</h3>
           <div className="flex flex-col sm:flex-row sm:items-center sm:gap-1 text-Gray-purple">
             <span className="text-[15px]">{category} &middot;</span>
-            <span className="text-[15px]">
+            <span className="text-sm sm:text-[15px]">
               Due{" "}
               {new Date(dueDate).toLocaleDateString("en-US", {
                 year: "numeric",

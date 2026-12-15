@@ -103,6 +103,7 @@ export default function BillsOverview({ demoBills }: TBills) {
               name={bill.name}
               dueDate={bill.dueDate}
               status={bill.status}
+              isPaid={bill.isPaid}
             />
           ))}
         </div>
