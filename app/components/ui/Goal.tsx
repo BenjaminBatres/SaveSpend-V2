@@ -1,26 +1,24 @@
+import { savingsGoalsCategories } from "@/app/data/savings-goals-categories";
 import { BsThreeDots } from "react-icons/bs";
 import { IoCalendarOutline } from "react-icons/io5";
 
 interface IGoals {
   length: number;
-  icon: React.ReactNode;
-  text: string;
-  background: string;
   title: string;
+  category: string
   amount: number;
   spent: number;
   dueDate: string;
 }
 export default function Goal({
   length,
-  icon,
-  text,
-  background,
   title,
+  category,
   amount,
   dueDate,
   spent,
 }: IGoals) {
+  const savingsGoalsCategory = savingsGoalsCategories.find(savingsGoal => savingsGoal.name === category)
   return (
     <div
       className={`shadow rounded-2xl p-5 pb-2 ${length > 3 ? "flex-[0_0_auto] w-[90%] sm:w-[32%]" : "w-[88%] sm:w-[47%] flex-[0_0_auto] md:flex-1 md:w-1/3"} border relative space-y-3`}
@@ -28,9 +26,9 @@ export default function Goal({
       <div className="flex justify-between items-center">
         <div
           className="flex justify-center items-center size-14 rounded-full text-3xl"
-          style={{ backgroundColor: background, color: text }}
+          style={{ backgroundColor: savingsGoalsCategory?.background, color: savingsGoalsCategory?.color }}
         >
-          {icon}
+          {savingsGoalsCategory?.icon}
         </div>
       </div>
       <div className="space-y-1.5">
@@ -45,13 +43,13 @@ export default function Goal({
       <div className="flex items-center gap-4">
         <div
           className="w-full bg-Purple-Theme rounded-full"
-          style={{ backgroundColor: background }}
+          style={{ backgroundColor: savingsGoalsCategory?.background }}
         >
           <div
             className="h-3 rounded-full"
             style={{
               width: `${Math.floor((spent / amount) * 100)}%`,
-              backgroundColor: text,
+              backgroundColor: savingsGoalsCategory?.color,
             }}
           />
         </div>

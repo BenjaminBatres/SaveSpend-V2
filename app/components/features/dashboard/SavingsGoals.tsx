@@ -1,37 +1,10 @@
-import { FaCarAlt } from "react-icons/fa";
-import { FaHouse, FaPlane } from "react-icons/fa6";
 import Goal from "../../ui/Goal";
+import type SavingsGoal from "@/app/types/savings-goal.types";
+interface IProps {
+  savingsGoals: SavingsGoal[]
+}
 
-export default function SavingsGoals() {
-  const savingsGoals = [
-    {
-      icon: <FaPlane />,
-      background: "#E6F0FF",
-      text: "#4776C5",
-      title: "Dream Vacation",
-      amount: 2000,
-      spent: 1200,
-      dueDate: "2027-7-1",
-    },
-    {
-      icon: <FaHouse />,
-      text: "#25865B",
-      background: "#E5F7EE",
-      title: "New Laptop",
-      amount: 2000,
-      spent: 1200,
-      dueDate: "2027-12-1",
-    },
-    {
-      icon: <FaCarAlt />,
-      text: "#C56A32",
-      background: "#FFF0E5",
-      title: "Emergency Fund",
-      amount: 2000,
-      spent: 1200,
-      dueDate: "Ongoing",
-    },
-  ];
+export default function SavingsGoals({savingsGoals} : IProps) {
   return (
     <div>
       <h2 className="text-xl font-bold">Your Savings Goals</h2>
@@ -40,10 +13,8 @@ export default function SavingsGoals() {
           <Goal
             key={id}
             length={savingsGoals.length}
-            icon={goal.icon}
-            text={goal.text}
-            background={goal.background}
             title={goal.title}
+            category={goal.category}
             amount={goal.amount}
             spent={goal.spent}
             dueDate={goal.dueDate}
