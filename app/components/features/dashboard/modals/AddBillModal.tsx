@@ -81,7 +81,7 @@ export default function AddBillModal({
     if (bill.amount <= 0) {
       return setMessage("Amount must be greater than $0.");
     }
-    
+
     if (bill.amount >= 10000) {
       return setMessage("Amount must be greater than $10,000.");
     }
@@ -96,6 +96,7 @@ export default function AddBillModal({
       frequency: select,
       dueDate: date.toLocaleDateString("en-CA"),
       status: getBillStatus(date.toLocaleDateString("en-CA")),
+      isPaid: false,
       category: categorySelect,
     };
     addBill({
