@@ -9,6 +9,7 @@ export const demoBills: Bill[] = [
     category: "Housing",
     dueDate: getDateInCurrentMonth(1),
     frequency: "Monthly",
+    isPaid: true,
     status: "paid",
   },
   {
@@ -18,6 +19,7 @@ export const demoBills: Bill[] = [
     category: "Entertainment",
     dueDate: getDateInCurrentMonth(15),
     frequency: "Monthly",
+    isPaid: true,
     status: "paid",
   },
   {
@@ -27,6 +29,7 @@ export const demoBills: Bill[] = [
     category: "Entertainment",
     dueDate: getDateInCurrentMonth(18),
     frequency: "Monthly",
+    isPaid: true,
     status: "paid",
   },
   {
@@ -36,6 +39,7 @@ export const demoBills: Bill[] = [
     category: "Health",
     dueDate: getDateInCurrentMonth(20),
     frequency: "Monthly",
+    isPaid: true,
     status: "paid",
   },
   {
@@ -45,6 +49,7 @@ export const demoBills: Bill[] = [
     category: "Utilities",
     dueDate: getDateInCurrentMonth(25),
     frequency: "Monthly",
+    isPaid: true,
     status: "paid",
   },
   {
@@ -54,6 +59,7 @@ export const demoBills: Bill[] = [
     category: "Utilities",
     dueDate: addDays(2),
     frequency: "Monthly",
+    isPaid: false,
     status: "upcoming",
   },
   {
@@ -63,6 +69,7 @@ export const demoBills: Bill[] = [
     category: "Utilities",
     dueDate: addDays(4),
     frequency: "Monthly",
+    isPaid: false,
     status: "upcoming",
   },
   {
@@ -72,6 +79,7 @@ export const demoBills: Bill[] = [
     category: "Transportation",
     dueDate: addDays(7),
     frequency: "Monthly",
+    isPaid: false,
     status: "upcoming",
   },
   {
@@ -81,6 +89,7 @@ export const demoBills: Bill[] = [
     category: "Transportation",
     dueDate: addDays(10),
     frequency: "Monthly",
+    isPaid: false,
     status: "upcoming",
   },
   {
@@ -90,6 +99,7 @@ export const demoBills: Bill[] = [
     category: "Utilities",
     dueDate: addDays(-3),
     frequency: "Monthly",
+    isPaid: false,
     status: "overdue",
   },
   {
@@ -99,6 +109,7 @@ export const demoBills: Bill[] = [
     category: "Education",
     dueDate: addDays(-5),
     frequency: "Monthly",
+    isPaid: false,
     status: "overdue",
   },
   {
@@ -108,6 +119,7 @@ export const demoBills: Bill[] = [
     category: "Transportation",
     dueDate: addDays(15),
     frequency: "Yearly",
+    isPaid: false,
     status: "upcoming",
   },
 ];
