@@ -2,12 +2,34 @@ import { categoryColors } from "@/app/data/category-colors";
 import type Budget from "@/app/types/budget.types";
 import { billCategories } from "@/app/data/bill-categories";
 import { BsThreeDotsVertical } from "react-icons/bs";
-export default function Budget({ spent, amount, category }: Budget) {
+
+interface IProps {
+  id: string;
+  handleEditClick: (id: string) => void;
+  spent: number;
+  amount: number;
+  category: string;
+}
+export default function Budget({
+  spent,
+  amount,
+  category,
+  handleEditClick,
+  id,
+}: IProps) {
   const colors = categoryColors[category as keyof typeof categoryColors];
   const billCategory = billCategories.find((bill) => bill?.name === category);
   const budgetPercent = Math.floor((spent / amount) * 100);
   const formatAmount = (amount: number) => {
     return amount >= 10000 ? `${(amount / 1000).toFixed(0)}k` : amount;
+  };
+
+  const handleBudgetMet = (percent: number) => {
+    if (percent > 100) {
+      return 100;
+    } else {
+      return percent;
+    }
   };
   return (
     <div className="flex flex-col sm:flex-row gap-4">
@@ -36,9 +58,12 @@ export default function Budget({ spent, amount, category }: Budget) {
 
         <div className="flex items-center gap-3">
           <span className="text-Green font-semibold">
-            {Math.floor((spent / amount) * 100)}%
+            {handleBudgetMet(Math.floor((spent / amount) * 100))}%
           </span>
-          <BsThreeDotsVertical className="text-xl" />
+          <BsThreeDotsVertical
+            className="text-xl cursor-pointer"
+            onClick={() => handleEditClick(id)}
+          />
         </div>
       </div>
     </div>

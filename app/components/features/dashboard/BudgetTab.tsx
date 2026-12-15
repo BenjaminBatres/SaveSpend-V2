@@ -7,11 +7,20 @@ import { HiOutlineLightBulb } from "react-icons/hi";
 import { IoIosArrowForward } from "react-icons/io";
 import BudgetTip from "../../ui/BudgetTip";
 import useDemoBudgets from "@/app/hooks/use-demo-budgets";
+import DeleteBugetModal from "./modals/DeleteBugetModal";
 
 export default function BudgetTab() {
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { budgets, addBudget } = useDemoBudgets();
+  const [selectedBudget, setSelectedBudget] = useState("");
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const { budgets, addBudget, deleteBudget } = useDemoBudgets();
+
+  const handleEditClick = (id: string) => {
+    setSelectedBudget(id);
+    setIsDeleteModalOpen(true);
+  };
+
   return (
     <div className="px-4 py-5 bg-white rounded-2xl space-y-4 sm:space-y-3">
       <TabHeader
@@ -22,9 +31,18 @@ export default function BudgetTab() {
         setIsModalOpen={setIsModalOpen}
         addItem={addBudget}
       />
+      {selectedBudget && (
+        <DeleteBugetModal
+          isDeleteModalOpen={isDeleteModalOpen}
+          setIsDeleteModalOpen={setIsDeleteModalOpen}
+          budgets={budgets}
+          selectedBudget={selectedBudget}
+          onDelete={deleteBudget}
+        />
+      )}
       <div className="flex flex-col xl:flex-row gap-4">
         <BudgetPieChart budgets={budgets} />
-        <BudgetCategories budgets={budgets}/>
+        <BudgetCategories budgets={budgets} handleEditClick={handleEditClick} />
       </div>
       <div
         onClick={() => setIsOpen(!isOpen)}
@@ -46,7 +64,11 @@ export default function BudgetTab() {
         </div>
       </div>
 
-      <BudgetTip isOpen={isOpen} setIsOpen={() => setIsOpen(false)} setIsModalOpen={() => setIsModalOpen(true)} />
+      <BudgetTip
+        isOpen={isOpen}
+        setIsOpen={() => setIsOpen(false)}
+        setIsModalOpen={() => setIsModalOpen(true)}
+      />
     </div>
   );
 }

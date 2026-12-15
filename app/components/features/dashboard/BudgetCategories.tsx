@@ -2,8 +2,9 @@ import Budget from "../../ui/Budget";
 import type TBudget from "@/app/types/budget.types";
 interface IProps {
   budgets: TBudget[];
+  handleEditClick: (id: string) => void
 }
-export default function BudgetCategories({ budgets }: IProps) {
+export default function BudgetCategories({ budgets, handleEditClick }: IProps) {
   return (
     <div className="shadow rounded-2xl p-4 pr-0 space-y-6 xl:w-[65%]">
       <h2 className="text-xl font-semibold">Budget Categories</h2>
@@ -15,6 +16,7 @@ export default function BudgetCategories({ budgets }: IProps) {
             category={budget.category}
             spent={budget.spent}
             amount={budget.amount}
+            handleEditClick={handleEditClick}
           />
         ))}
       </div>

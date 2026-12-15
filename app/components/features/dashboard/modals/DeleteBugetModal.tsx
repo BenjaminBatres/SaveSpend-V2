@@ -1,0 +1,109 @@
+import React, { useEffect } from "react";
+import { FaRegTrashAlt } from "react-icons/fa";
+import { IoClose } from "react-icons/io5";
+import type Budget from "@/app/types/budget.types";
+import { billCategories } from "@/app/data/bill-categories";
+
+interface IProps {
+  isDeleteModalOpen: boolean;
+  selectedBudget: string;
+  setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  budgets: Budget[];
+  onDelete: (id: string) => void;
+}
+
+export default function DeleteBugetModal({
+  budgets,
+  isDeleteModalOpen,
+  selectedBudget,
+  setIsDeleteModalOpen,
+  onDelete,
+}: IProps) {
+  const budgetId = budgets.filter((budget) => budget.id === selectedBudget);
+  const transactionCategory = budgetId[0]?.category;
+  const billCategory = billCategories.find(
+    (bill) => bill?.name === transactionCategory,
+  );
+
+  const handleDelete = async (id: string) => {
+    onDelete(id); // Notify parent component
+    setIsDeleteModalOpen(false);
+  };
+
+  const formatAmount = (amount: number) => {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+    }).format(amount);
+  };
+  useEffect(() => {
+    document.body.style.overflow = isDeleteModalOpen ? "hidden" : "auto";
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [isDeleteModalOpen]);
+  return (
+    <div
+      className={`${isDeleteModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"} fixed inset-0 flex justify-center items-center z-50`}
+    >
+      <div
+        onClick={() => setIsDeleteModalOpen(false)}
+        className="bg-black/50 fixed inset-0 z-50"
+      />
+      <div className="bg-white w-[93%] sm:w-140 py-6 px-4 sm:p-6 z-50 rounded-2xl space-y-5 relative">
+        <IoClose
+          onClick={() => setIsDeleteModalOpen(false)}
+          className="absolute right-6 text-4xl cursor-pointer"
+        />
+        <div className="flex flex-col items-center gap-2">
+          <div className="flex justify-center items-center size-16 bg-[#f8e2ea] rounded-full">
+            <FaRegTrashAlt className="text-3xl text-red-500" />
+          </div>
+          <h2 className="text-2xl font-bold">Delete Budget?</h2>
+          <p className="text-center max-w-85 text-Gray-purple">
+            Are you sure you want to delete this budget?
+          </p>
+        </div>
+        {budgetId.map((budget) => (
+          <div
+            key={budget.id}
+            className="flex justify-between items-center p-3 bg-Purple-Theme rounded-xl"
+          >
+            <div className="flex gap-4 items-center">
+              <div className="flex justify-center items-center size-16 rounded-full bg-Purple/15">
+                <span className="text-3xl text-Purple">
+                  {billCategory?.icon}
+                </span>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold">{budget.category}</h3>
+                <p className="font-semibold sm:hidden">
+                  {formatAmount(budget.spent)} / {formatAmount(budget.amount)}
+                </p>
+              </div>
+            </div>
+            <p className="hidden sm:block font-semibold text-lg sm:text-xl">
+              {formatAmount(budget.spent)} / {formatAmount(budget.amount)}
+            </p>
+          </div>
+        ))}
+        <div className="grid sm:grid-cols-2 gap-3">
+          <button
+            onClick={() => setIsDeleteModalOpen(false)}
+            className="border border-Purple rounded-xl py-4 font-semibold text-Purple sm:text-lg cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={() => handleDelete(selectedBudget)}
+            className="bg-[#d33e65] text-white rounded-xl font-medium flex justify-center items-center gap-3 py-4 cursor-pointer"
+          >
+            <FaRegTrashAlt className="text-xl sm:text-[22px] text-white" />
+            <span className="sm:text-lg">Delete Budget</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
