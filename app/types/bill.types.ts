@@ -6,6 +6,7 @@ type Bill = {
   dueDate: string;
   frequency: "Weekly" | "Monthly" | "Yearly";
   status: "upcoming" | "due today" | "overdue" | "paid";
+  isPaid: boolean;
   lastPaidDate?: string;
   reminderDays?: number;
 };
