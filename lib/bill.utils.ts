@@ -1,6 +1,3 @@
-
-import type Bill from "@/app/types/bill.types";
-
 // Add days to today's date
 export function addDays(days: number) {
   const date = new Date();
@@ -29,11 +26,9 @@ export function getDateInCurrentMonth(day: number) {
   return date.toLocaleDateString("en-CA");
 }
 
-export function getBillStatus( dueDate: string, status?: string) {
+export function getBillStatus( dueDate: string, isPaid?: boolean) {
   // Paid bills should always remain paid.
-  if (status === "paid") {
-    return "paid";
-  }
+  if (isPaid) return 'paid'
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
