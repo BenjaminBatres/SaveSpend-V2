@@ -84,7 +84,7 @@ export default function AddTransactionModal({
     >
       <div
         onClick={() => setIsModalOpen(false)}
-        className="fixed inset-0 bg-black/30 z-50"
+        className={`fixed inset-0 bg-black/30 z-50 ${isModalOpen ? "opacity-100" : 'opacity-0'}`}
       />
       <div className="bg-white w-[93%] sm:w-140 z-50 px-4 py-8 sm:p-6 rounded-2xl space-y-6 relative">
         <IoCloseOutline
