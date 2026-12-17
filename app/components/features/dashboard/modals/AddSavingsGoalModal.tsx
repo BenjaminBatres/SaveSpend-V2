@@ -75,6 +75,10 @@ export default function AddSavingsGoalModal({
       return setMessage("Please enter a goal name.");
     }
 
+    if (goal.name.length > 20) {
+      return setMessage("Name cannot exceed 20 characters");
+    }
+
     if (goal.amount <= 0) {
       return setMessage("Amount must be greater than $0.");
     }
