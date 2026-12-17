@@ -1,5 +1,5 @@
 import { FaCarAlt } from "react-icons/fa"
-import { FaGraduationCap, FaHouse, FaPlane } from "react-icons/fa6"
+import { FaGraduationCap, FaHouse, FaPlane, FaRegCreditCard } from "react-icons/fa6"
 import { HiOutlineShieldCheck } from "react-icons/hi"
 import { IoBag } from "react-icons/io5"
 import { LuHeartPulse, LuLaptop } from "react-icons/lu"
@@ -77,8 +77,8 @@ export const savingsGoalsCategories: TSavingsCategory[] = [
     color: "#25865B",
   },
   {
-    name: "Debt Repayment",
-    icon: <TiCreditCard />,
+    name: "Debt & Repayment",
+    icon: <FaRegCreditCard />,
     background: "#FFF6D9",
     color: "#A47A18",
   },
