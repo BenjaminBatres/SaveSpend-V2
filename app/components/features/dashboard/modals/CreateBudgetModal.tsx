@@ -5,6 +5,7 @@ import { selectPosition } from "@/app/consts/SelectMenuPosition";
 import Category from "@/app/components/ui/Category";
 import Budget from "@/app/types/budget.types";
 import { BsExclamationCircle } from "react-icons/bs";
+import BlackBackgroundOverlay from "@/app/components/ui/BlackBackgroundOverlay";
 
 type FieldValues = {
   spent: string;
@@ -103,9 +104,9 @@ export default function CreateBudgetModal({
     <div
       className={`${isModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"} fixed inset-0 flex justify-center items-center z-50`}
     >
-      <div
-        onClick={() => setIsModalOpen(false)}
-        className="bg-black/30 fixed inset-0 z-50"
+      <BlackBackgroundOverlay
+        setIsModalOpen={() => setIsModalOpen(false)}
+        isModalOpen={isModalOpen}
       />
       <div className="bg-white w-[93%] sm:w-120 py-6 px-4 sm:p-6 z-50 rounded-2xl relative space-y-4">
         <IoClose

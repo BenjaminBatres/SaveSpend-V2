@@ -8,6 +8,7 @@ import DatePicker from "@/components/ui/DatePicker";
 import { useEffect, useState } from "react";
 import { BsExclamationCircle } from "react-icons/bs";
 import { FaRegFileAlt } from "react-icons/fa";
+import BlackBackgroundOverlay from "@/app/components/ui/BlackBackgroundOverlay";
 
 type FieldValues = {
   name: string;
@@ -99,6 +100,7 @@ export default function AddBillModal({
       isPaid: false,
       category: categorySelect,
     };
+
     addBill({
       ...newBill,
       id: crypto.randomUUID(),
@@ -129,9 +131,9 @@ export default function AddBillModal({
     <div
       className={`${isModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"} fixed inset-0 flex justify-center items-center z-50`}
     >
-      <div
-        onClick={() => setIsModalOpen(false)}
-        className="bg-black/30 fixed inset-0 z-50"
+      <BlackBackgroundOverlay
+        setIsModalOpen={() => setIsModalOpen(false)}
+        isModalOpen={isModalOpen}
       />
       <div className="bg-white w-[93%] sm:w-140 py-6 px-4 sm:p-6 z-50 rounded-2xl relative space-y-6">
         <div className="space-y-4">

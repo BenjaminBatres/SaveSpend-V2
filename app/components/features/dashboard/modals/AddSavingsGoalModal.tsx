@@ -1,3 +1,4 @@
+import BlackBackgroundOverlay from "@/app/components/ui/BlackBackgroundOverlay";
 import Category from "@/app/components/ui/Category";
 import ModalHeader from "@/app/components/ui/ModalHeader";
 import SavingsGoalCategory from "@/app/components/ui/SavingsGoalCategory";
@@ -100,9 +101,9 @@ export default function AddSavingsGoalModal({
     };
 
     addSavingsGoal({
-        ...newGoal,
-        id: crypto.randomUUID(),
-    })
+      ...newGoal,
+      id: crypto.randomUUID(),
+    });
 
     setGoal({
       name: "",
@@ -128,9 +129,9 @@ export default function AddSavingsGoalModal({
     <div
       className={`${isModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"} fixed inset-0 flex justify-center items-center z-50`}
     >
-      <div
-        onClick={() => setIsModalOpen(false)}
-        className="fixed inset-0 bg-black/30"
+      <BlackBackgroundOverlay
+        setIsModalOpen={() => setIsModalOpen(false)}
+        isModalOpen={isModalOpen}
       />
       <div className="bg-white w-[93%] sm:w-140 z-50 px-4 py-8 sm:p-6 rounded-2xl space-y-6 relative">
         <ModalHeader

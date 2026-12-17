@@ -7,6 +7,7 @@ import { selectPosition } from "@/app/consts/SelectMenuPosition";
 import { BsExclamationCircle } from "react-icons/bs";
 import type Transaction from "@/app/types/transaction";
 import Category from "@/app/components/ui/Category";
+import BlackBackgroundOverlay from "@/app/components/ui/BlackBackgroundOverlay";
 interface IProps {
   isModalOpen: boolean;
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -82,9 +83,9 @@ export default function AddTransactionModal({
     <div
       className={`${isModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"} fixed inset-0 flex justify-center items-center z-50`}
     >
-      <div
-        onClick={() => setIsModalOpen(false)}
-        className={`fixed inset-0 bg-black/30 z-50 ${isModalOpen ? "opacity-100" : 'opacity-0'}`}
+      <BlackBackgroundOverlay
+        setIsModalOpen={() => setIsModalOpen(false)}
+        isModalOpen={isModalOpen}
       />
       <div className="bg-white w-[93%] sm:w-140 z-50 px-4 py-8 sm:p-6 rounded-2xl space-y-6 relative">
         <IoCloseOutline
@@ -120,7 +121,7 @@ export default function AddTransactionModal({
           <div className="flex flex-col gap-1">
             <label className="text-lg font-semibold">Amount</label>
             <input
-              value={transaction.amount || ''}
+              value={transaction.amount || ""}
               onKeyDown={(e) => {
                 if (e.key === "-" || e.key === "e") {
                   e.preventDefault();

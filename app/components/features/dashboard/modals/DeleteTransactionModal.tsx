@@ -1,3 +1,4 @@
+import BlackBackgroundOverlay from "@/app/components/ui/BlackBackgroundOverlay";
 import { billCategories } from "@/app/data/bill-categories";
 import { categoryColors } from "@/app/data/category-colors";
 import { useEffect } from "react";
@@ -62,10 +63,7 @@ export default function DeleteTransactionModal({
     <div
       className={`${isDeleteModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"} fixed inset-0 flex justify-center items-center z-50`}
     >
-      <div
-        onClick={() => setIsDeleteModalOpen(false)}
-        className="bg-black/50 fixed inset-0 z-50"
-      />
+      <BlackBackgroundOverlay setIsModalOpen={() => setIsDeleteModalOpen(false)} isModalOpen={isDeleteModalOpen} />
       <div className="bg-white w-[93%] sm:w-140 py-6 px-4 sm:p-6 z-50 rounded-2xl space-y-5 relative">
         <IoClose
           onClick={() => setIsDeleteModalOpen(false)}
