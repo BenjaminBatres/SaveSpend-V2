@@ -32,7 +32,7 @@ export default function Goal({
         </div>
       </div>
       <div className="space-y-1.5">
-        <h2 className="text-xl md:text-[22px] leading-[100%] font-semibold">
+        <h2 className="text-xl md:text-[22px] leading-[100%] font-semibold line-clamp-1">
           {title}
         </h2>
         <div>
