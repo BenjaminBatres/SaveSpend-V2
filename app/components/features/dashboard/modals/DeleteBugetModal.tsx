@@ -4,6 +4,7 @@ import { IoClose } from "react-icons/io5";
 import type Budget from "@/app/types/budget.types";
 import { billCategories } from "@/app/data/bill-categories";
 import BlackBackgroundOverlay from "@/app/components/ui/BlackBackgroundOverlay";
+import ModalDeleteHeader from "@/app/components/ui/ModalDeleteHeader";
 
 interface IProps {
   isDeleteModalOpen: boolean;
@@ -53,19 +54,11 @@ export default function DeleteBugetModal({
         isModalOpen={isDeleteModalOpen}
       />
       <div className="bg-white w-[93%] sm:w-140 py-6 px-4 sm:p-6 z-50 rounded-2xl space-y-5 relative">
-        <IoClose
-          onClick={() => setIsDeleteModalOpen(false)}
-          className="absolute right-6 text-4xl cursor-pointer"
+        <ModalDeleteHeader
+          title="Budget"
+          setIsDeleteModalOpen={() => setIsDeleteModalOpen(false)}
+          desc="Are you sure you want to delete this budget?"
         />
-        <div className="flex flex-col items-center gap-2">
-          <div className="flex justify-center items-center size-16 bg-[#f8e2ea] rounded-full">
-            <FaRegTrashAlt className="text-3xl text-red-500" />
-          </div>
-          <h2 className="text-2xl font-bold">Delete Budget?</h2>
-          <p className="text-center max-w-85 text-Gray-purple">
-            Are you sure you want to delete this budget?
-          </p>
-        </div>
         {budgetId.map((budget) => (
           <div
             key={budget.id}

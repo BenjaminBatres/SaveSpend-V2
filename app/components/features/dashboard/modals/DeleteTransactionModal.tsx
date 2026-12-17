@@ -1,4 +1,5 @@
 import BlackBackgroundOverlay from "@/app/components/ui/BlackBackgroundOverlay";
+import ModalDeleteHeader from "@/app/components/ui/ModalDeleteHeader";
 import { billCategories } from "@/app/data/bill-categories";
 import { categoryColors } from "@/app/data/category-colors";
 import { useEffect } from "react";
@@ -63,21 +64,16 @@ export default function DeleteTransactionModal({
     <div
       className={`${isDeleteModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"} fixed inset-0 flex justify-center items-center z-50`}
     >
-      <BlackBackgroundOverlay setIsModalOpen={() => setIsDeleteModalOpen(false)} isModalOpen={isDeleteModalOpen} />
+      <BlackBackgroundOverlay
+        setIsModalOpen={() => setIsDeleteModalOpen(false)}
+        isModalOpen={isDeleteModalOpen}
+      />
       <div className="bg-white w-[93%] sm:w-140 py-6 px-4 sm:p-6 z-50 rounded-2xl space-y-5 relative">
-        <IoClose
-          onClick={() => setIsDeleteModalOpen(false)}
-          className="absolute right-6 text-4xl cursor-pointer"
+        <ModalDeleteHeader
+          title="Transaction"
+          desc="This transaction will be permanelty deleted and cannot be undone."
+          setIsDeleteModalOpen={() => setIsDeleteModalOpen(false)}
         />
-        <div className="flex flex-col items-center gap-2">
-          <div className="flex justify-center items-center size-16 bg-[#f8e2ea] rounded-full">
-            <FaRegTrashAlt className="text-3xl text-red-500" />
-          </div>
-          <h2 className="text-2xl font-bold">Are you sure?</h2>
-          <p className="text-center max-w-85 text-Gray-purple">
-            This transaction will be permanelty deleted and cannot be undone.
-          </p>
-        </div>
 
         {transactionId.map((transaction) => (
           <div

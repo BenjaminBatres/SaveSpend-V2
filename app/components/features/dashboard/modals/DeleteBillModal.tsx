@@ -1,4 +1,5 @@
 import BlackBackgroundOverlay from "@/app/components/ui/BlackBackgroundOverlay";
+import ModalDeleteHeader from "@/app/components/ui/ModalDeleteHeader";
 import { billCategories } from "@/app/data/bill-categories";
 import type Bill from "@/app/types/bill.types";
 import { useEffect } from "react";
@@ -46,19 +47,11 @@ export default function DeleteBillModal({
         isModalOpen={isDeleteModalOpen}
       />
       <div className="bg-white w-[93%] sm:w-140 py-6 px-4 sm:p-6 z-50 rounded-2xl space-y-5 relative">
-        <IoClose
-          onClick={() => setIsDeleteModalOpen(false)}
-          className="absolute right-6 text-4xl cursor-pointer"
+        <ModalDeleteHeader
+          title="Bill"
+          desc="Are you sure you want to delete this bill?"
+          setIsDeleteModalOpen={() => setIsDeleteModalOpen(false)}
         />
-        <div className="flex flex-col items-center gap-2">
-          <div className="flex justify-center items-center size-16 bg-[#f8e2ea] rounded-full">
-            <FaRegTrashAlt className="text-3xl text-red-500" />
-          </div>
-          <h2 className="text-2xl font-bold">Are you sure?</h2>
-          <p className="text-center max-w-85 text-Gray-purple">
-            Are you sure you want to delete this bill?
-          </p>
-        </div>
 
         {BillId.map((bill) => (
           <div
