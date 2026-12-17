@@ -3,6 +3,7 @@ import { IoAddOutline } from "react-icons/io5";
 import CreateBudgetModal from "../features/dashboard/modals/CreateBudgetModal";
 import AddBillModal from "../features/dashboard/modals/AddBillModal";
 import AddTransactionModal from "../features/dashboard/modals/AddTransactionModal";
+import AddSavingsGoalModal from "../features/dashboard/modals/AddSavingsGoalModal";
 
 interface IProps {
   title: string;
@@ -65,6 +66,13 @@ export default function TabHeader({
             isModalOpen={isModalOpen}
             setIsModalOpen={setIsModalOpen}
             addBill={addItem}
+          />
+        )}
+        {buttonName === "Add Goal" && (
+          <AddSavingsGoalModal
+            isModalOpen={isModalOpen}
+            setIsModalOpen={setIsModalOpen}
+            addSavingsGoal={addItem}
           />
         )}
       </div>
