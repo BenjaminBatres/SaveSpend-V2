@@ -1,32 +1,57 @@
 import { savingsGoalsCategories } from "@/app/data/savings-goals-categories";
 import { BsThreeDots } from "react-icons/bs";
 import { IoCalendarOutline } from "react-icons/io5";
+import SavingsGoalDropDownMenu from "./SavingsGoalDropDownMenu";
+import { useEffect, useRef, useState } from "react";
 
 interface IGoals {
+  id: string;
   length: number;
   title: string;
-  category: string
+  category: string;
   amount: number;
   spent: number;
   dueDate: string;
+  handleEditClick: (id: string) => void;
 }
 export default function Goal({
+  id,
   length,
   title,
   category,
   amount,
   dueDate,
   spent,
+  handleEditClick,
 }: IGoals) {
-  const savingsGoalsCategory = savingsGoalsCategories.find(savingsGoal => savingsGoal.name === category)
+  const [isOpen, setIsOpen] = useState(false);
+  const selectRef: any = useRef(null);
+  const savingsGoalsCategory = savingsGoalsCategories.find(
+    (savingsGoal) => savingsGoal.name === category,
+  );
+
+  useEffect(() => {
+    function handleClickOutside(e: any) {
+      if (selectRef.current && !selectRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
   return (
     <div
+      ref={selectRef}
       className={`shadow rounded-2xl p-5 pb-2 ${length > 3 ? "flex-[0_0_auto] w-[90%] sm:w-[32%]" : "w-[88%] sm:w-[47%] flex-[0_0_auto] md:flex-1 md:w-1/3"} border relative space-y-3`}
     >
       <div className="flex justify-between items-center">
         <div
           className="flex justify-center items-center size-14 rounded-full text-3xl"
-          style={{ backgroundColor: savingsGoalsCategory?.background, color: savingsGoalsCategory?.color }}
+          style={{
+            backgroundColor: savingsGoalsCategory?.background,
+            color: savingsGoalsCategory?.color,
+          }}
         >
           {savingsGoalsCategory?.icon}
         </div>
@@ -73,7 +98,15 @@ export default function Goal({
           )}
         </p>
       </div>
-      <BsThreeDots className="absolute top-5 right-5 text-2xl" />
+      <BsThreeDots
+        onClick={() => setIsOpen(!isOpen)}
+        className="absolute top-5 right-5 text-2xl cursor-pointer"
+      />
+      <SavingsGoalDropDownMenu
+        id={id}
+        isOpen={isOpen}
+        handleEditClick={handleEditClick}
+      />
     </div>
   );
 }
