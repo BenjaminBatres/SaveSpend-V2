@@ -40,6 +40,7 @@ export default function SavingsTab() {
       <SavingsGoals
         savingsGoals={savingsGoals}
         handleEditClick={handleEditClick}
+        setIsModalOpen={() => setIsModalOpen(true)}
       />
       <div className="grid xl:grid-cols-2 gap-4">
         <SavingsTip />

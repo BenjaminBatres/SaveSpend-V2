@@ -43,7 +43,7 @@ export default function Goal({
   return (
     <div
       ref={selectRef}
-      className={`shadow rounded-2xl p-5 pb-2 ${length > 3 ? "flex-[0_0_auto] w-[90%] sm:w-[32%]" : "w-[88%] sm:w-[47%] flex-[0_0_auto] md:flex-1 md:w-1/3"} border relative space-y-3`}
+      className={`shadow rounded-2xl p-5 pb-2 ${length > 3 ? "flex-[0_0_auto] w-[90%] sm:w-[32%]" : `${length === 1 ? "w-full" : "w-[88%] sm:w-[45%]"} flex-[0_0_auto] md:flex-1 md:w-1/3`} border relative space-y-3`}
     >
       <div className="flex justify-between items-center">
         <div
