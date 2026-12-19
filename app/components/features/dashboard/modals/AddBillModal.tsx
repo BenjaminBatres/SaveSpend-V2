@@ -117,7 +117,7 @@ export default function AddBillModal({
 
     setCategorySelect("Food");
     setSelect("Monthly");
-    setDate(new Date());
+    setDate(undefined);
     setIsModalOpen(false);
   };
   useEffect(() => {

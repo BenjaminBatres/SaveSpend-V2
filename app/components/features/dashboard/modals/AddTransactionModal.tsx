@@ -68,7 +68,7 @@ export default function AddTransactionModal({
     });
 
     setSelect("Food");
-    setDate(new Date());
+    setDate(undefined);
     setIsModalOpen(false);
   };
 

@@ -114,7 +114,7 @@ export default function AddSavingsGoalModal({
     });
 
     setCategorySelect("Emergency Fund" as "EmergencyFund");
-    setDate(new Date());
+    setDate(undefined);
     setIsModalOpen(false);
   };
 
