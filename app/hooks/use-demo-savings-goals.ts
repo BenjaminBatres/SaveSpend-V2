@@ -34,15 +34,28 @@ export function useDemoSavingsGoals() {
     setSavingsGoals((prev) => [savingsGoal, ...prev]);
   };
 
+  // Edit savings goal
+  const editGoal = (
+    id: string,
+    updatedGoal: Partial<Omit<SavingsGoal, "id">>,
+  ) => {
+    setSavingsGoals((prevGoals) =>
+      prevGoals.map((goal) =>
+        goal.id === id ? { ...goal, ...updatedGoal } : goal,
+      ),
+    );
+  };
+
   // Delete savings goal
   const deleteSavingsGoal = (id: string) => {
     setSavingsGoals((prev) =>
       prev.filter((savingsGoal) => savingsGoal.id !== id),
     );
   };
-  
+
   return {
     addSavingsGoal,
+    editGoal,
     deleteSavingsGoal,
     isLoaded,
     savingsGoals,
