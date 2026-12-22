@@ -84,16 +84,12 @@ export default function AddSavingsGoalModal({
       return setMessage("Amount must be greater than $1,000,000.");
     }
 
-    if (!date) {
-      return setMessage("Please select a date.");
-    }
-
     const newGoal: Omit<SavingsGoal, "id"> = {
       title: goal.name.trim(),
       category: categorySelect,
       amount: goal.amount,
       spent: 0,
-      dueDate: date?.toLocaleDateString("en-CA") ?? "",
+      dueDate: date?.toLocaleDateString("en-CA") ?? "Ongoing",
     };
 
     addSavingsGoal({
