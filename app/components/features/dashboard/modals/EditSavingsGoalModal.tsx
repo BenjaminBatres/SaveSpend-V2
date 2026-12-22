@@ -1,0 +1,225 @@
+import BlackBackgroundOverlay from "@/app/components/ui/BlackBackgroundOverlay";
+import GoalDetails from "@/app/components/ui/GoalDetails";
+import ModalHeader from "@/app/components/ui/ModalHeader";
+import SavingsGoalCategory from "@/app/components/ui/SavingsGoalCategory";
+import { selectGoalPosition } from "@/app/consts/SelectGoalMenuPosition";
+import SavingsGoal from "@/app/types/savings-goal.types";
+import DatePicker from "@/components/ui/DatePicker";
+import { useEffect, useState } from "react";
+import { LuDollarSign } from "react-icons/lu";
+import { MdStarRate } from "react-icons/md";
+import { RiTargetFill } from "react-icons/ri";
+
+type FieldValues = {
+  spent: string;
+  amount: string;
+};
+
+type InputField = {
+  id: string;
+  label: string;
+  placeholder: string;
+  stateKey: keyof FieldValues;
+};
+
+interface IProps {
+  isEditModalOpen: boolean;
+  setIsEditModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  selectedGoal: string;
+  goals: SavingsGoal[];
+  onSave: (item: any) => void;
+}
+export default function EditSavingsGoalModal({
+  isEditModalOpen,
+  setIsEditModalOpen,
+  goals,
+  selectedGoal,
+  onSave,
+}: IProps) {
+  const selectedGoalData = goals.find((goal) => goal.id === selectedGoal);
+  const [categorySelect, setCategorySelect] = useState(
+    selectedGoalData?.category,
+  );
+
+  const handleDueDate = (dueDate: any) => {
+    if (dueDate === "Ongoing") {
+      return undefined;
+    } else {
+      return new Date(dueDate);
+    }
+  };
+  const [date, setDate] = useState<Date | undefined>(
+    handleDueDate(selectedGoalData?.dueDate),
+  );
+  const [message, setMessage] = useState("");
+  const [goal, setGoal] = useState({
+    name: "",
+    category: "Emergency Fund",
+    amount: 0,
+    spent: 0,
+    dueDate: "Ongoing",
+  });
+  const inputFields: InputField[] = [
+    {
+      label: "Target Amount",
+      stateKey: "amount",
+      placeholder: "2,000",
+      id: "amount",
+    },
+    {
+      label: "Current Savings",
+      stateKey: "spent",
+      placeholder: "750",
+      id: "spent",
+    },
+  ];
+  const handleInputChange = (stateKey: string, value: string) => {
+    setGoal({
+      ...goal,
+      [stateKey]: Number(value),
+    });
+  };
+
+  const handleUpdateGoal = () => {
+    setMessage("");
+
+    if (!goal.name) {
+      return setMessage("Please enter a goal name.");
+    }
+
+    if (goal.name.length > 20) {
+      return setMessage("Name cannot exceed 20 characters");
+    }
+
+    if (goal.amount <= 0) {
+      return setMessage("Amount must be greater than $0.");
+    }
+
+    if (goal.amount >= 1000000) {
+      return setMessage("Amount must be greater than $1,000,000.");
+    }
+
+    const updatedGoal: Omit<SavingsGoal, "id"> = {
+      title: goal.name.trim(),
+      category: categorySelect ?? "Emergency Fund",
+      amount: goal.amount,
+      spent: goal.spent,
+      dueDate: date?.toLocaleDateString("en-CA") ?? "Ongoing",
+    };
+    onSave(updatedGoal);
+  };
+
+  useEffect(() => {
+    if (!selectedGoalData) return;
+
+    setGoal({
+      name: selectedGoalData.title,
+      category: selectedGoalData.category,
+      amount: selectedGoalData.amount,
+      spent: selectedGoalData.spent,
+      dueDate: selectedGoalData.dueDate,
+    });
+
+    setCategorySelect(selectedGoalData.category);
+
+    if (selectedGoalData.dueDate === "Ongoing") {
+      setDate(undefined);
+    } else {
+      const [year, month, day] = selectedGoalData.dueDate
+        .split("-")
+        .map(Number);
+
+      setDate(new Date(year, month - 1, day));
+    }
+  }, [selectedGoalData]);
+
+  useEffect(() => {
+    document.body.style.overflow = isEditModalOpen ? "hidden" : "auto";
+
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [isEditModalOpen]);
+  return (
+    <div
+      className={`${isEditModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"} fixed inset-0 flex justify-center items-center z-50 sm:px-4`}
+    >
+      <BlackBackgroundOverlay
+        isModalOpen={isEditModalOpen}
+        setIsModalOpen={() => setIsEditModalOpen(false)}
+      />
+      <div className="bg-white w-[93%] sm:w-200 z-50 py-8 sm:py-6 pl-4 sm:pl-6 sm:pr-3 md:pr-6 rounded-2xl space-y-4 relative">
+        <ModalHeader
+          icon={<RiTargetFill />}
+          title="Edit Savings Goal"
+          desc="Update your savings goal details below."
+          setIsModalOpen={() => setIsEditModalOpen(false)}
+        />
+        <div className="flex flex-col md:flex-row gap-5 max-h-120 md:max-h-full overflow-y-auto pr-3 sm:pr-6 md:pr-0">
+          <div className="space-y-4 md:w-[60%]">
+            <div className="flex flex-col gap-1 w-full">
+              <label className="font-semibold text-lg flex gap-1">
+                Goal Name{" "}
+                <MdStarRate className="text-red-600 text-[10px] mt-1" />
+              </label>
+              <input
+                type="text"
+                className="border rounded-lg py-2.5 px-3.5 outline-Purple"
+                value={goal["name"]}
+                onChange={(e) => setGoal({ ...goal, name: e.target.value })}
+              />
+            </div>
+            <SavingsGoalCategory
+              isLabel={true}
+              select={categorySelect as keyof typeof selectGoalPosition}
+              setSelect={setCategorySelect}
+            />
+            {inputFields.map((field) => (
+              <div key={field.id} className="flex flex-col gap-1 w-full">
+                <label className="text-lg font-semibold">{field.label}</label>
+                <div className="relative w-full">
+                  <div className="absolute left-3.5 inset-y-0 my-auto -z-10 flex justify-center items-center border-r pr-3.5">
+                    <LuDollarSign className="text-xl text-Gray-purple" />
+                  </div>
+                  <input
+                    type="number"
+                    value={goal[field.stateKey]}
+                    onKeyDown={(e) => {
+                      if (e.key === "-") {
+                        e.preventDefault();
+                      }
+                    }}
+                    onChange={(e) =>
+                      handleInputChange(field.stateKey, e.target.value)
+                    }
+                    className="border rounded-xl py-2.5 px-3.5 outline-Purple pl-15 w-full"
+                    placeholder={field.placeholder}
+                  />
+                </div>
+              </div>
+            ))}
+            <div className="flex flex-col gap-1">
+              <label className="text-lg font-semibold">
+                Target Date{" "}
+                <span className="text-Gray-purple font-medium text-sm">
+                  (Optional)
+                </span>
+              </label>
+              <DatePicker date={date || undefined} setDate={setDate} />
+            </div>
+          </div>
+
+          <GoalDetails
+            title={selectedGoalData?.title}
+            amount={selectedGoalData?.amount}
+            spent={selectedGoalData?.spent}
+            category={selectedGoalData?.category}
+            dueDate={selectedGoalData?.dueDate}
+            setIsEditModalOpen={setIsEditModalOpen}
+            handleUpdateGoal={handleUpdateGoal}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

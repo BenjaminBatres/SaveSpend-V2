@@ -1,20 +1,20 @@
 import { IoAddOutline } from "react-icons/io5";
 import Goal from "../../ui/Goal";
 import type SavingsGoal from "@/app/types/savings-goal.types";
-import SavingsImg from "@/app/assets/undraw_savings_d97f.svg";
-import Image from "next/image";
 import { LuLaptop, LuPiggyBank } from "react-icons/lu";
 import { HiOutlineShieldCheck } from "react-icons/hi";
 import { FaPlane } from "react-icons/fa6";
 interface IProps {
   savingsGoals: SavingsGoal[];
   handleEditClick: (id: string) => void;
+  handleDeleteClick: (id: string) => void;
   setIsModalOpen: () => void;
 }
 
 export default function SavingsGoals({
   savingsGoals,
   handleEditClick,
+  handleDeleteClick,
   setIsModalOpen,
 }: IProps) {
   const suggestGoals = [
@@ -114,6 +114,7 @@ export default function SavingsGoals({
                 spent={goal.spent}
                 dueDate={goal.dueDate}
                 handleEditClick={handleEditClick}
+                handleDeleteClick={handleDeleteClick}
               />
             ))}
           </>

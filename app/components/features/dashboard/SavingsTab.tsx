@@ -6,16 +6,30 @@ import QuickActions from "./QuickActions";
 import { useDemoSavingsGoals } from "@/app/hooks/use-demo-savings-goals";
 import { useState } from "react";
 import DeleteSavingsGoalModal from "./modals/DeleteSavingsGoalModal";
+import EditSavingsGoalModal from "./modals/EditSavingsGoalModal";
+import SavingsGoal from "@/app/types/savings-goal.types";
 
 export default function SavingsTab() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const { savingsGoals, addSavingsGoal, deleteSavingsGoal } =
+  const { savingsGoals, addSavingsGoal, editGoal, deleteSavingsGoal } =
     useDemoSavingsGoals();
   const [selectedGoal, setSelectedGoal] = useState("");
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const handleEditClick = (id: string) => {
     setSelectedGoal(id);
+    setIsEditModalOpen(true);
+  };
+  const handleDeleteClick = (id: string) => {
+    setSelectedGoal(id);
     setIsDeleteModalOpen(true);
+  };
+
+  const handleSaveGoal = (updatedGoal: Omit<SavingsGoal, "id">) => {
+    editGoal(selectedGoal, updatedGoal);
+
+    setIsEditModalOpen(false);
+    setSelectedGoal("");
   };
   return (
     <div className="px-4 py-5 bg-white rounded-2xl space-y-4">
@@ -36,10 +50,20 @@ export default function SavingsTab() {
           onDelete={deleteSavingsGoal}
         />
       )}
+      {selectedGoal && (
+        <EditSavingsGoalModal
+          isEditModalOpen={isEditModalOpen}
+          setIsEditModalOpen={setIsEditModalOpen}
+          selectedGoal={selectedGoal}
+          goals={savingsGoals}
+          onSave={handleSaveGoal}
+        />
+      )}
       <SavingsOverview />
       <SavingsGoals
         savingsGoals={savingsGoals}
         handleEditClick={handleEditClick}
+        handleDeleteClick={handleDeleteClick}
         setIsModalOpen={() => setIsModalOpen(true)}
       />
       <div className="grid xl:grid-cols-2 gap-4">
