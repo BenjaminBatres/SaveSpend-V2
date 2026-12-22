@@ -5,9 +5,7 @@ import { FaChevronDown } from "react-icons/fa6";
 interface IProps {
   isLabel?: boolean;
   select: string;
-  setSelect: React.Dispatch<
-    React.SetStateAction<string>
-  >;
+  setSelect: (id: string) => void
 }
 
 export default function SavingsGoalCategory({ select, setSelect, isLabel }: IProps) {
