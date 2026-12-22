@@ -5,7 +5,9 @@ import SavingsGoalCategory from "@/app/components/ui/SavingsGoalCategory";
 import { selectGoalPosition } from "@/app/consts/SelectGoalMenuPosition";
 import SavingsGoal from "@/app/types/savings-goal.types";
 import DatePicker from "@/components/ui/DatePicker";
+import React from "react";
 import { useEffect, useState } from "react";
+import { BsExclamationCircle } from "react-icons/bs";
 import { LuDollarSign } from "react-icons/lu";
 import { MdStarRate } from "react-icons/md";
 import { RiTargetFill } from "react-icons/ri";
@@ -134,7 +136,12 @@ export default function EditSavingsGoalModal({
   }, [selectedGoalData]);
 
   useEffect(() => {
-    document.body.style.overflow = isEditModalOpen ? "hidden" : "auto";
+    if (isEditModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+      setMessage("");
+    }
 
     return () => {
       document.body.style.overflow = "auto";
@@ -155,6 +162,11 @@ export default function EditSavingsGoalModal({
           desc="Update your savings goal details below."
           setIsModalOpen={() => setIsEditModalOpen(false)}
         />
+        {message && (
+          <p className="flex items-center gap-2 text-pink-500 text-sm">
+            <BsExclamationCircle /> {message}
+          </p>
+        )}
         <div className="flex flex-col md:flex-row gap-5 max-h-120 md:max-h-full overflow-y-auto pr-3 sm:pr-6 md:pr-0">
           <div className="space-y-4 md:w-[60%]">
             <div className="flex flex-col gap-1 w-full">
