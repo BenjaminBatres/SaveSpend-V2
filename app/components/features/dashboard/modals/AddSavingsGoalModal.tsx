@@ -1,9 +1,7 @@
 import BlackBackgroundOverlay from "@/app/components/ui/BlackBackgroundOverlay";
-import Category from "@/app/components/ui/Category";
 import ModalHeader from "@/app/components/ui/ModalHeader";
 import SavingsGoalCategory from "@/app/components/ui/SavingsGoalCategory";
 import { selectGoalPosition } from "@/app/consts/SelectGoalMenuPosition";
-import { selectPosition } from "@/app/consts/SelectMenuPosition";
 import SavingsGoal from "@/app/types/savings-goal.types";
 import DatePicker from "@/components/ui/DatePicker";
 import React, { useEffect, useState } from "react";
@@ -33,9 +31,7 @@ export default function AddSavingsGoalModal({
   setIsModalOpen,
   addSavingsGoal,
 }: IProps) {
-  const [categorySelect, setCategorySelect] = useState<
-    keyof typeof selectGoalPosition
-  >("Emergency Fund" as "EmergencyFund");
+  const [categorySelect, setCategorySelect] = useState("Emergency Fund");
   const [message, setMessage] = useState("");
   const [date, setDate] = useState<Date>();
   const [goal, setGoal] = useState({

@@ -6,7 +6,7 @@ interface IProps {
   isLabel?: boolean;
   select: string;
   setSelect: React.Dispatch<
-    React.SetStateAction<string | undefined>
+    React.SetStateAction<string>
   >;
 }
 
