@@ -13,6 +13,7 @@ interface IGoals {
   spent: number;
   dueDate: string;
   handleEditClick: (id: string) => void;
+  handleDeleteClick: (id: string) => void;
 }
 export default function Goal({
   id,
@@ -23,6 +24,7 @@ export default function Goal({
   dueDate,
   spent,
   handleEditClick,
+  handleDeleteClick
 }: IGoals) {
   const [isOpen, setIsOpen] = useState(false);
   const selectRef: any = useRef(null);
@@ -67,7 +69,7 @@ export default function Goal({
       </div>
       <div className="flex items-center gap-4">
         <div
-          className="w-full bg-Purple-Theme rounded-full"
+          className="w-full rounded-full" 
           style={{ backgroundColor: savingsGoalsCategory?.background }}
         >
           <div
@@ -93,6 +95,7 @@ export default function Goal({
               {new Date(dueDate).toLocaleDateString("en-US", {
                 year: "numeric",
                 month: "short",
+                timeZone: 'UTC'
               })}
             </>
           )}
@@ -106,6 +109,7 @@ export default function Goal({
         id={id}
         isOpen={isOpen}
         handleEditClick={handleEditClick}
+        handleDeleteClick={handleDeleteClick}
       />
     </div>
   );
