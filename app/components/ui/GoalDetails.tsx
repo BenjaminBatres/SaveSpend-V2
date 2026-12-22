@@ -9,7 +9,7 @@ interface IProps {
   category: string | undefined;
   dueDate: string | undefined;
   setIsEditModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  handleUpdateGoal: () => void
+  handleUpdateGoal: () => void;
 }
 
 export default function GoalDetails({
@@ -19,7 +19,7 @@ export default function GoalDetails({
   category,
   dueDate,
   setIsEditModalOpen,
-  handleUpdateGoal
+  handleUpdateGoal,
 }: IProps) {
   const percentage =
     spent !== undefined && amount !== undefined && amount !== 0
@@ -111,7 +111,10 @@ export default function GoalDetails({
         >
           Cancel
         </button>
-        <button onClick={() => handleUpdateGoal()} className="border rounded-2xl px-5 py-2.5 text-white bg-Purple font-medium w-full flex justify-center items-center gap-2 cursor-pointer">
+        <button
+          onClick={() => handleUpdateGoal()}
+          className="border rounded-2xl px-5 py-2.5 text-white bg-Purple font-medium w-full flex justify-center items-center gap-2 cursor-pointer"
+        >
           <IoMdSave className="text-xl" />
           Save Changes
         </button>
