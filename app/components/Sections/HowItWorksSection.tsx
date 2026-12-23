@@ -20,7 +20,7 @@ export default function HowItWorksSection() {
     },
     {
       icon: <LuChartNoAxesCombined />,
-      title: "Create your account",
+      title: "Reach your goals",
       desc: "Monitor your progress, build savings, and make smarter financial decisions with a clearer picture of your money.",
     },
   ];
