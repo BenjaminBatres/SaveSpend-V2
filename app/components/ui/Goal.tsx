@@ -32,6 +32,15 @@ export default function Goal({
   const savingsGoalsCategory = savingsGoalsCategories.find(
     (savingsGoal) => savingsGoal.name === category,
   );
+  const goalPercent = Math.floor((spent / amount) * 100);
+
+  const handleGoalMet = (percent: number) => {
+    if (percent > 100) {
+      return 100;
+    } else {
+      return percent;
+    }
+  };
 
   useEffect(() => {
     function handleClickOutside(e: any) {
@@ -76,14 +85,12 @@ export default function Goal({
           <div
             className="h-3 rounded-full"
             style={{
-              width: `${Math.floor((spent / amount) * 100)}%`,
+              width: `${goalPercent > 100 ? "100" : `${goalPercent}`}% `,
               backgroundColor: savingsGoalsCategory?.color,
             }}
           />
         </div>
-        <div className="font-semibold">
-          {Math.floor((spent / amount) * 100)}%
-        </div>
+        <div className="font-semibold">{handleGoalMet(goalPercent)}%</div>
       </div>
       <div className="flex items-center gap-2.5 text-Gray-purple">
         <IoCalendarOutline className="text-lg" />

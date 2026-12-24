@@ -26,6 +26,13 @@ export default function GoalDetails({
       ? Math.floor((spent / amount) * 100)
       : 0;
 
+  const handleGoalMet = (percent: number) => {
+    if (percent > 100) {
+      return 100;
+    } else {
+      return percent;
+    }
+  };
   const savingsGoalsCategory = savingsGoalsCategories.find(
     (savingsGoal) => savingsGoal.name === category,
   );
@@ -65,7 +72,7 @@ export default function GoalDetails({
               className="font-bold text-lg"
               style={{ color: savingsGoalsCategory?.color }}
             >
-              {percentage}%
+              {handleGoalMet(percentage)}%
             </div>
           </div>
           <div className="flex items-center gap-4 mb-6">
@@ -76,7 +83,7 @@ export default function GoalDetails({
               <div
                 className="h-4.5 rounded-full"
                 style={{
-                  width: `${percentage}%`,
+                  width: `${handleGoalMet(percentage)}%`,
                   backgroundColor: savingsGoalsCategory?.color,
                 }}
               />
