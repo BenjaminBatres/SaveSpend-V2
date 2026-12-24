@@ -24,7 +24,7 @@ export default function Goal({
   dueDate,
   spent,
   handleEditClick,
-  handleDeleteClick
+  handleDeleteClick,
 }: IGoals) {
   const [isOpen, setIsOpen] = useState(false);
   const selectRef: any = useRef(null);
@@ -69,7 +69,7 @@ export default function Goal({
       </div>
       <div className="flex items-center gap-4">
         <div
-          className="w-full rounded-full" 
+          className="w-full rounded-full"
           style={{ backgroundColor: savingsGoalsCategory?.background }}
         >
           <div
@@ -95,7 +95,7 @@ export default function Goal({
               {new Date(dueDate).toLocaleDateString("en-US", {
                 year: "numeric",
                 month: "short",
-                timeZone: 'UTC'
+                timeZone: "UTC",
               })}
             </>
           )}
