@@ -3,6 +3,7 @@ import { BsThreeDots } from "react-icons/bs";
 import { IoCalendarOutline } from "react-icons/io5";
 import SavingsGoalDropDownMenu from "./SavingsGoalDropDownMenu";
 import { useEffect, useRef, useState } from "react";
+import { formatDueDate } from "./format-date";
 
 interface IGoals {
   id: string;
@@ -87,18 +88,7 @@ export default function Goal({
       <div className="flex items-center gap-2.5 text-Gray-purple">
         <IoCalendarOutline className="text-lg" />
         <p className="font-medium text-sm md:text-base">
-          Due:{" "}
-          {dueDate === "Ongoing" ? (
-            "Ongoing"
-          ) : (
-            <>
-              {new Date(dueDate).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "short",
-                timeZone: "UTC",
-              })}
-            </>
-          )}
+          Due: {formatDueDate(dueDate)}
         </p>
       </div>
       <BsThreeDots
