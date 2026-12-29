@@ -1,5 +1,5 @@
 import BlackBackgroundOverlay from "@/app/components/ui/BlackBackgroundOverlay";
-import { useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 import { HiOutlineLightBulb } from "react-icons/hi";
 import { savingsTips } from "@/app/data/savings-tip-data";
 import type { SavingsTip } from "@/app/data/savings-tip-data";
@@ -20,31 +20,37 @@ import BudgetMonthlyDetails from "@/app/components/ui/BudgetMonthlyDetails";
 type SavingTipIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 interface IProps {
   isModalOpen: boolean;
-  setIsModalOpen: () => void;
-  savingsTip: SavingsTip
-  randomSavingTip: SavingTipIndex
+  setIsModalOpen: (isOpen: boolean) => void;
+  savingsTip: SavingsTip;
+  randomSavingTip: SavingTipIndex;
+  setActiveTab: (item: string) => void;
 }
 
 export default function SavingsTipModal({
   isModalOpen,
   setIsModalOpen,
   savingsTip,
-  randomSavingTip
+  randomSavingTip,
+  setActiveTab,
 }: IProps) {
-
   const savingTipComponents = {
-  0: <BudgetRuleDetails />,
-  1: <EmergencyFundDetails items={savingsTip.example?.items} />,
-  2: <PayYourselfDetails items={savingsTip.example?.items} />,
-  3: <SmartSavingsGoalDetails items={savingsTip.example?.items} />,
-  4: <TrackSpendingsDetails items={savingsTip.example?.items} />,
-  5: <ReviewSubscriptionDetails items={savingsTip.example?.items} />,
-  6: <ReduceSpendingsDetails items={savingsTip.example?.items} />,
-  7: <UpcomingBillsDetails items={savingsTip.example?.items} />,
-  8: <SavingsMilestones items={savingsTip.example?.items} />,
-  9: <BudgetMonthlyDetails />,
-};
- useEffect(() => {
+    0: <BudgetRuleDetails />,
+    1: <EmergencyFundDetails items={savingsTip.example?.items} />,
+    2: <PayYourselfDetails items={savingsTip.example?.items} />,
+    3: <SmartSavingsGoalDetails items={savingsTip.example?.items} />,
+    4: <TrackSpendingsDetails items={savingsTip.example?.items} />,
+    5: <ReviewSubscriptionDetails items={savingsTip.example?.items} />,
+    6: <ReduceSpendingsDetails items={savingsTip.example?.items} />,
+    7: <UpcomingBillsDetails items={savingsTip.example?.items} />,
+    8: <SavingsMilestones items={savingsTip.example?.items} />,
+    9: <BudgetMonthlyDetails />,
+  };
+
+  const handleActionButton = (tab: string) => {
+    tab === "Savings" ? setIsModalOpen(false) : setActiveTab(tab);
+  };
+
+  useEffect(() => {
     document.body.style.overflow = isModalOpen ? "hidden" : "auto";
   }, [isModalOpen]);
   return (
@@ -66,7 +72,7 @@ export default function SavingsTipModal({
           <div className="flex flex-col items-end gap-2">
             <IoClose
               className="text-3xl cursor-pointer"
-              onClick={setIsModalOpen}
+              onClick={() => setIsModalOpen(false)}
             />
             <p className="bg-Purple-Theme px-2 py-0.75 text-Purple text-[15px] font-medium rounded-full">
               Tip {randomSavingTip + 1} of {savingsTips.length}
@@ -85,7 +91,7 @@ export default function SavingsTipModal({
                 <p className="text-Gray-purple">{savingsTip.description}</p>
               </div>
             </div>
-            
+
             <div className="bg-Purple-Theme p-3 rounded-lg">
               {savingTipComponents[randomSavingTip] ?? null}
             </div>
@@ -119,9 +125,7 @@ export default function SavingsTipModal({
               </div>
             </div>
           )}
-          {randomSavingTip === 3 && (
-            <SmartMeaning />
-          )}
+          {randomSavingTip === 3 && <SmartMeaning />}
 
           <div className="space-y-1.5">
             <h3 className="text-xl font-semibold">Why it matters</h3>
@@ -147,7 +151,10 @@ export default function SavingsTipModal({
           </div>
         </div>
         <div className="pr-2">
-          <button className="w-full py-2 rounded-full bg-Purple text-white font-semibold">
+          <button
+            onClick={() => handleActionButton(savingsTip.actionType)}
+            className="w-full py-2 rounded-full bg-Purple text-white font-semibold cursor-pointer"
+          >
             {savingsTip.actionText}
           </button>
         </div>

@@ -8,7 +8,11 @@ import { savingsTips } from "@/app/data/savings-tip-data";
 import type { SavingsTip } from "@/app/data/savings-tip-data";
 
 type SavingTipIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
-export default function SavingsTip() {
+interface IProps {
+  setActiveTab: (item: string) => void;
+}
+
+export default function SavingsTip({setActiveTab}:IProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [savingsTip, setSavingTip] = useState<SavingsTip>(savingsTips[0]);
   const [randomSavingTip, setRandomSavingTip] = useState<SavingTipIndex>(0);
@@ -27,6 +31,7 @@ export default function SavingsTip() {
         setIsModalOpen={() => setIsModalOpen(false)}
         savingsTip={savingsTip}
         randomSavingTip={randomSavingTip}
+        setActiveTab={setActiveTab}
       />
 
       <div className="px-5 py-6 bg-Purple-Theme rounded-2xl flex justify-between gap-3 relative">

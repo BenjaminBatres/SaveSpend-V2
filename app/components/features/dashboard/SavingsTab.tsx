@@ -9,7 +9,11 @@ import DeleteSavingsGoalModal from "./modals/DeleteSavingsGoalModal";
 import EditSavingsGoalModal from "./modals/EditSavingsGoalModal";
 import SavingsGoal from "@/app/types/savings-goal.types";
 
-export default function SavingsTab() {
+interface IProps {
+  setActiveTab: (item: string) => void;
+}
+
+export default function SavingsTab({setActiveTab}:IProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { savingsGoals, addSavingsGoal, editGoal, deleteSavingsGoal } =
     useDemoSavingsGoals();
@@ -67,8 +71,8 @@ export default function SavingsTab() {
         setIsModalOpen={() => setIsModalOpen(true)}
       />
       <div className="grid xl:grid-cols-2 gap-4">
-        <SavingsTip />
-        <QuickActions />
+        <SavingsTip setActiveTab={setActiveTab}/>
+        <QuickActions setIsModalOpen={setIsModalOpen}/>
       </div>
     </div>
   );

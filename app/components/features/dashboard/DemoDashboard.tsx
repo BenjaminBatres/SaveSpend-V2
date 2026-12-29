@@ -59,7 +59,7 @@ export default function DemoDashboard() {
         {activeTab === "Transactions" && <TransactionsTab />}
         {activeTab === "Budget" && <BudgetTab />}
         {activeTab === "Bills" && <BillsTab />}
-        {activeTab === "Savings" && <SavingsTab />}
+        {activeTab === "Savings" && <SavingsTab setActiveTab={setActiveTab}/>}
       </main>
     </>
   );
