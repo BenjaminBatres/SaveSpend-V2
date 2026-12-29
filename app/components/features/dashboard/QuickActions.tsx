@@ -1,10 +1,13 @@
-import { IoAdd } from "react-icons/io5";
 import { FaLightbulb } from "react-icons/fa";
 import { RiTargetFill } from "react-icons/ri";
 import { FaChevronRight } from "react-icons/fa";
 import { FaPlus } from "react-icons/fa6";
 
-export default function QuickActions() {
+interface IProps {
+  setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+export default function QuickActions({setIsModalOpen}:IProps) {
   const actions = [
     {
       icon: <FaPlus />,
@@ -19,21 +22,29 @@ export default function QuickActions() {
       title: "Get a Tip",
     },
   ];
+
+
+  const handleActionButton = (title: string) => {
+    if (title === 'Set a Goal') {
+      return setIsModalOpen(true)
+    }
+  }
   return (
     <div className="space-y-5 shadow rounded-2xl px-5 py-6">
       <h2 className="text-[30px] leading-[100%] font-bold">Quick Actions</h2>
       <div className="space-y-2">
         {actions.map((action, id) => (
-          <div
+          <button
             key={id}
-            className="flex justify-between items-center bg-Purple-Theme rounded-xl px-4 py-3"
+            onClick={() => handleActionButton(action.title)}
+            className="flex justify-between items-center bg-Purple-Theme rounded-xl px-4 py-3 cursor-pointer w-full"
           >
             <div className="flex items-center gap-3">
               <span className="text-3xl text-Purple">{action.icon}</span>
               <span className="font-medium">{action.title}</span>
             </div>
             <FaChevronRight className="text-Purple text-lg" />
-          </div>
+          </button>
         ))}
       </div>
     </div>
