@@ -14,7 +14,7 @@ export type SavingsTip = {
   };
   steps: string[];
   actionText: string;
-  actionType: "budget" | "goal" | "savings" | "transactions" | "bills";
+  actionType: "Budget" | "Savings" | "Transactions" | "Bills";
 };
 
 export const savingsTips: SavingsTip[] = [
@@ -42,7 +42,7 @@ export const savingsTips: SavingsTip[] = [
       "Adjust your budget to better match your priorities.",
     ],
     actionText: "Create a Budget",
-    actionType: "budget",
+    actionType: "Budget",
   },
   {
     id: "emergency-fund",
@@ -67,7 +67,7 @@ export const savingsTips: SavingsTip[] = [
       "Gradually work toward several months of essential expenses.",
     ],
     actionText: "Create Emergency Fund Goal",
-    actionType: "goal",
+    actionType: "Savings",
   },
   {
     id: "pay-yourself-first",
@@ -91,7 +91,7 @@ export const savingsTips: SavingsTip[] = [
       "Track your contributions.",
     ],
     actionText: "Add Savings",
-    actionType: "savings",
+    actionType: "Savings",
   },
   {
     id: "smart-goals",
@@ -117,7 +117,7 @@ export const savingsTips: SavingsTip[] = [
       "Monitor your progress.",
     ],
     actionText: "Set a Goal",
-    actionType: "goal",
+    actionType: "Savings",
   },
   {
     id: "track-spending",
@@ -143,7 +143,7 @@ export const savingsTips: SavingsTip[] = [
       "Identify areas where you could adjust spending.",
     ],
     actionText: "Review Transactions",
-    actionType: "transactions",
+    actionType: "Transactions",
   },
   {
     id: "subscriptions",
@@ -170,7 +170,7 @@ export const savingsTips: SavingsTip[] = [
       "Cancel unwanted services with their providers.",
     ],
     actionText: "Review Bills",
-    actionType: "bills",
+    actionType: "Bills",
   },
   {
     id: "reduce-spending",
@@ -196,7 +196,7 @@ export const savingsTips: SavingsTip[] = [
       "Redirect the money saved toward a financial goal.",
     ],
     actionText: "Review Spending",
-    actionType: "transactions",
+    actionType: "Transactions",
   },
   {
     id: "upcoming-bills",
@@ -222,7 +222,7 @@ export const savingsTips: SavingsTip[] = [
       "Set reminders through your preferred calendar or payment provider.",
     ],
     actionText: "View Upcoming Bills",
-    actionType: "bills",
+    actionType: "Bills",
   },
   {
     id: "savings-milestones",
@@ -248,7 +248,7 @@ export const savingsTips: SavingsTip[] = [
       "Celebrate each milestone responsibly.",
     ],
     actionText: "View Savings Goals",
-    actionType: "goal",
+    actionType: "Savings",
   },
   {
     id: "monthly-budget-review",
@@ -266,6 +266,6 @@ export const savingsTips: SavingsTip[] = [
       "Set targets for the next month.",
     ],
     actionText: "Review Budget",
-    actionType: "budget",
+    actionType: "Budget",
   },
 ];
