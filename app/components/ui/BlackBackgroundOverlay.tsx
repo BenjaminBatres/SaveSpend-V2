@@ -1,6 +1,6 @@
 interface IProps {
   isModalOpen: boolean;
-  setIsModalOpen: () => void;
+  setIsModalOpen: (isOpen: boolean) => void;
 }
 
 export default function BlackBackgroundOverlay({
@@ -9,7 +9,7 @@ export default function BlackBackgroundOverlay({
 }: IProps) {
   return (
     <div
-      onClick={setIsModalOpen}
+      onClick={() => setIsModalOpen(false)}
       className={`fixed inset-0 bg-black/30 z-50 ${isModalOpen ? "opacity-100" : "opacity-0"}`}
     />
   );
