@@ -13,7 +13,7 @@ interface IProps {
   setActiveTab: (item: string) => void;
 }
 
-export default function SavingsTab({setActiveTab}:IProps) {
+export default function SavingsTab({ setActiveTab }: IProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { savingsGoals, addSavingsGoal, editGoal, deleteSavingsGoal } =
     useDemoSavingsGoals();
@@ -35,6 +35,7 @@ export default function SavingsTab({setActiveTab}:IProps) {
     setIsEditModalOpen(false);
     setSelectedGoal("");
   };
+  
   return (
     <div className="px-4 py-5 bg-white rounded-2xl space-y-4">
       <TabHeader
@@ -63,7 +64,7 @@ export default function SavingsTab({setActiveTab}:IProps) {
           onSave={handleSaveGoal}
         />
       )}
-      <SavingsOverview />
+      <SavingsOverview goals={savingsGoals} />
       <SavingsGoals
         savingsGoals={savingsGoals}
         handleEditClick={handleEditClick}
@@ -71,8 +72,8 @@ export default function SavingsTab({setActiveTab}:IProps) {
         setIsModalOpen={() => setIsModalOpen(true)}
       />
       <div className="grid xl:grid-cols-2 gap-4">
-        <SavingsTip setActiveTab={setActiveTab}/>
-        <QuickActions setIsModalOpen={setIsModalOpen}/>
+        <SavingsTip setActiveTab={setActiveTab} />
+        <QuickActions setIsModalOpen={setIsModalOpen} />
       </div>
     </div>
   );
