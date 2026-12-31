@@ -8,6 +8,7 @@ import { useState } from "react";
 import DeleteSavingsGoalModal from "./modals/DeleteSavingsGoalModal";
 import EditSavingsGoalModal from "./modals/EditSavingsGoalModal";
 import SavingsGoal from "@/app/types/savings-goal.types";
+import SelectSavingsGoalModal from "./modals/SelectSavingsGoalModal";
 
 interface IProps {
   setActiveTab: (item: string) => void;
@@ -15,11 +16,15 @@ interface IProps {
 
 export default function SavingsTab({ setActiveTab }: IProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [activeGoal, setActiveGoal] = useState<null | number>(null);
   const { savingsGoals, addSavingsGoal, editGoal, deleteSavingsGoal } =
     useDemoSavingsGoals();
   const [selectedGoal, setSelectedGoal] = useState("");
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isAddSavingsModalOpen, setIsAddSavingsModalOpen] = useState(false);
+  const [isSelectSavingsModalOpen, setIsSelectSavingsModalOpen] =
+    useState(false);
   const handleEditClick = (id: string) => {
     setSelectedGoal(id);
     setIsEditModalOpen(true);
@@ -29,13 +34,17 @@ export default function SavingsTab({ setActiveTab }: IProps) {
     setIsDeleteModalOpen(true);
   };
 
+  const handleSelectedSavingsGoal = (id: string, idx: null | number) => {
+    setSelectedGoal(id);
+    setActiveGoal(idx);
+  };
+
   const handleSaveGoal = (updatedGoal: Omit<SavingsGoal, "id">) => {
     editGoal(selectedGoal, updatedGoal);
-
     setIsEditModalOpen(false);
     setSelectedGoal("");
   };
-  
+
   return (
     <div className="px-4 py-5 bg-white rounded-2xl space-y-4">
       <TabHeader
@@ -64,6 +73,15 @@ export default function SavingsTab({ setActiveTab }: IProps) {
           onSave={handleSaveGoal}
         />
       )}
+      <SelectSavingsGoalModal
+        isSelectSavingsModalOpen={isSelectSavingsModalOpen}
+        setIsSelectSavingsModalOpen={setIsSelectSavingsModalOpen}
+        savingsGoals={savingsGoals}
+        activeGoal={activeGoal}
+        handleSelectedSavingsGoal={handleSelectedSavingsGoal}
+        setIsAddGoalModalOpen={setIsModalOpen}
+        isAddSavingsGoalModalOpen={isModalOpen}
+      />
       <SavingsOverview goals={savingsGoals} />
       <SavingsGoals
         savingsGoals={savingsGoals}
@@ -73,7 +91,10 @@ export default function SavingsTab({ setActiveTab }: IProps) {
       />
       <div className="grid xl:grid-cols-2 gap-4">
         <SavingsTip setActiveTab={setActiveTab} />
-        <QuickActions setIsModalOpen={setIsModalOpen} />
+        <QuickActions
+          setIsModalOpen={setIsModalOpen}
+          setIsSelectSavingsModalOpen={setIsSelectSavingsModalOpen}
+        />
       </div>
     </div>
   );

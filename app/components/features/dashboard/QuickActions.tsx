@@ -5,9 +5,13 @@ import { FaPlus } from "react-icons/fa6";
 
 interface IProps {
   setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsSelectSavingsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export default function QuickActions({setIsModalOpen}:IProps) {
+export default function QuickActions({
+  setIsModalOpen,
+  setIsSelectSavingsModalOpen,
+}: IProps) {
   const actions = [
     {
       icon: <FaPlus />,
@@ -23,12 +27,13 @@ export default function QuickActions({setIsModalOpen}:IProps) {
     },
   ];
 
-
   const handleActionButton = (title: string) => {
-    if (title === 'Set a Goal') {
-      return setIsModalOpen(true)
+    if (title === "Set a Goal") {
+      return setIsModalOpen(true);
+    } else if (title === "Add Savings") {
+      return setIsSelectSavingsModalOpen(true);
     }
-  }
+  };
   return (
     <div className="space-y-5 shadow rounded-2xl px-5 py-6">
       <h2 className="text-[30px] leading-[100%] font-bold">Quick Actions</h2>
