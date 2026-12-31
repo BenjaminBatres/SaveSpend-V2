@@ -71,6 +71,7 @@ export default function SavingsTab({ setActiveTab }: IProps) {
           selectedGoal={selectedGoal}
           goals={savingsGoals}
           onSave={handleSaveGoal}
+          isSelectSavingsModalOpen={isSelectSavingsModalOpen}
         />
       )}
       <SelectSavingsGoalModal

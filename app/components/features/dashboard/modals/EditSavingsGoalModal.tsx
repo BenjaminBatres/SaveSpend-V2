@@ -30,10 +30,12 @@ interface IProps {
   selectedGoal: string;
   goals: SavingsGoal[];
   onSave: (item: any) => void;
+  isSelectSavingsModalOpen: boolean;
 }
 export default function EditSavingsGoalModal({
   isEditModalOpen,
   setIsEditModalOpen,
+  isSelectSavingsModalOpen,
   goals,
   selectedGoal,
   onSave,
@@ -136,7 +138,7 @@ export default function EditSavingsGoalModal({
   }, [selectedGoalData]);
 
   useEffect(() => {
-    if (isEditModalOpen) {
+    if (isSelectSavingsModalOpen || isEditModalOpen) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
