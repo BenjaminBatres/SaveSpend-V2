@@ -17,7 +17,7 @@ interface IProps {
   isAddSavingsGoalModalOpen: boolean;
 }
 
-export default function AddSavingsModal({
+export default function SelectSavingsGoalModal({
   savingsGoals,
   isSelectSavingsModalOpen,
   handleSelectedSavingsGoal,
