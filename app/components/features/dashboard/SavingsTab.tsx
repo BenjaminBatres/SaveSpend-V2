@@ -46,6 +46,12 @@ export default function SavingsTab({ setActiveTab }: IProps) {
     setIsEditModalOpen(false);
     setSelectedGoal("");
   };
+  
+  const handleSavingsGoal = (updatedSavingsGoal: Omit<SavingsGoal, "id">) => {
+    editGoal(selectedGoal, updatedSavingsGoal);
+    setIsAddSavingsModalOpen(false)
+    setSelectedGoal("");
+  }
 
   return (
     <div className="px-4 py-5 bg-white rounded-2xl space-y-4">
@@ -93,6 +99,9 @@ export default function SavingsTab({ setActiveTab }: IProps) {
           setIsModalOpen={setIsAddSavingsModalOpen}
           selectedGoal={selectedGoal}
           goals={savingsGoals}
+          onSave={handleSavingsGoal}
+          setSelectedGoal={setSelectedGoal}
+          setActiveGoal={setActiveGoal}
         />
       )}
       <SavingsOverview goals={savingsGoals} />
