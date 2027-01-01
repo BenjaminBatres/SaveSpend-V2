@@ -84,7 +84,7 @@ export default function AddBillModal({
     }
 
     if (bill.amount >= 10000) {
-      return setMessage("Amount must be greater than $10,000.");
+      return setMessage("Amount must be less than $10,000.");
     }
 
     if (!date) {
