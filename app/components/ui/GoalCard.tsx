@@ -36,7 +36,7 @@ export default function GoalCard({
   return (
     <div
       onClick={() => handleSelectedSavingsGoal(id, idx)}
-      className={`shadow border rounded-2xl p-3 space-y-2.5 ${activeGoal === idx ? "border-Purple" : "border-inherit"} cursor-pointer`}
+      className={`shadow border rounded-2xl p-3 space-y-2.5 ${activeGoal === idx ? "border-Purple border-2" : "border-inherit"} cursor-pointer`}
     >
       <div className="flex justify-between items-center">
         <div className="flex gap-3">
