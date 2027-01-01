@@ -92,7 +92,7 @@ export default function AddSavingsModal({
               </h2>
               <IoClose
                 onClick={() => setIsSelectSavingsModalOpen(false)}
-                className="text-4xl absolute right-5 top-5 cursor-pointer"
+                className="text-4xl absolute right-3 sm:right-5 top-3 sm:top-5 cursor-pointer"
               />
 
               <p className="text-Gray-purple text-[15px] sm:text-base">
