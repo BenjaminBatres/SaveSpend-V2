@@ -13,7 +13,8 @@ interface IProps {
   setIsSelectSavingsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
   activeGoal: null | number;
   handleSelectedSavingsGoal: (id: string, idx: null | number) => void;
-  setIsAddGoalModalOpen: (isOpen: boolean) => void;
+  setIsAddSavingsModalOpen: (isOpen: boolean) => void;
+  setIsAddSavingsGoalModalOpen: (isOpen: boolean) => void;
   isAddSavingsGoalModalOpen: boolean;
 }
 
@@ -23,8 +24,9 @@ export default function SelectSavingsGoalModal({
   handleSelectedSavingsGoal,
   activeGoal,
   setIsSelectSavingsModalOpen,
-  setIsAddGoalModalOpen,
+  setIsAddSavingsModalOpen,
   isAddSavingsGoalModalOpen,
+  setIsAddSavingsGoalModalOpen
 }: IProps) {
   useEffect(() => {
     if (isSelectSavingsModalOpen || isAddSavingsGoalModalOpen) {
@@ -68,7 +70,7 @@ export default function SelectSavingsGoalModal({
               </p>
               <button
                 onClick={() => {
-                  (setIsAddGoalModalOpen(true),
+                  (setIsAddSavingsGoalModalOpen(true),
                     setIsSelectSavingsModalOpen(false));
                 }}
                 className="py-2 bg-Purple w-full rounded-full text-white font-medium cursor-pointer"
@@ -122,9 +124,9 @@ export default function SelectSavingsGoalModal({
               <div className="flex flex-col gap-3">
                 <button
                   disabled={activeGoal === null}
-                  // onClick={() => {
-                  //   (setIsEditModalOpen(true), setIsAddSavingsModalOpen(false));
-                  // }}
+                  onClick={() => {
+                    (setIsAddSavingsModalOpen(true), setIsSelectSavingsModalOpen(false));
+                  }}
                   className="w-full bg-Purple py-2.25 rounded-full text-white font-medium disabled:bg-Purple/70 duration-300 not-disabled:cursor-pointer disabled:cursor-not-allowed"
                 >
                   Continue

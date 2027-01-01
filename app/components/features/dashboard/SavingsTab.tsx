@@ -9,13 +9,15 @@ import DeleteSavingsGoalModal from "./modals/DeleteSavingsGoalModal";
 import EditSavingsGoalModal from "./modals/EditSavingsGoalModal";
 import SavingsGoal from "@/app/types/savings-goal.types";
 import SelectSavingsGoalModal from "./modals/SelectSavingsGoalModal";
+import AddSavingsModal from "./modals/AddSavingsModal";
 
 interface IProps {
   setActiveTab: (item: string) => void;
 }
 
 export default function SavingsTab({ setActiveTab }: IProps) {
-  const [isAddSavingsGoalModalOpen, setIsAddSavingsGoalModalOpen] = useState(false);
+  const [isAddSavingsGoalModalOpen, setIsAddSavingsGoalModalOpen] =
+    useState(false);
   const [activeGoal, setActiveGoal] = useState<null | number>(null);
   const { savingsGoals, addSavingsGoal, editGoal, deleteSavingsGoal } =
     useDemoSavingsGoals();
@@ -80,9 +82,19 @@ export default function SavingsTab({ setActiveTab }: IProps) {
         savingsGoals={savingsGoals}
         activeGoal={activeGoal}
         handleSelectedSavingsGoal={handleSelectedSavingsGoal}
-        setIsAddGoalModalOpen={setIsAddSavingsGoalModalOpen}
+        setIsAddSavingsModalOpen={setIsAddSavingsModalOpen}
+        setIsAddSavingsGoalModalOpen={setIsAddSavingsGoalModalOpen}
         isAddSavingsGoalModalOpen={isAddSavingsGoalModalOpen}
       />
+
+      {selectedGoal && (
+        <AddSavingsModal
+          isModalOpen={isAddSavingsModalOpen}
+          setIsModalOpen={setIsAddSavingsModalOpen}
+          selectedGoal={selectedGoal}
+          goals={savingsGoals}
+        />
+      )}
       <SavingsOverview goals={savingsGoals} />
       <SavingsGoals
         savingsGoals={savingsGoals}
