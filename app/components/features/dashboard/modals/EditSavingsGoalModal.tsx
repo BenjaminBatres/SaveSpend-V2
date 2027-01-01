@@ -1,6 +1,7 @@
 import BlackBackgroundOverlay from "@/app/components/ui/BlackBackgroundOverlay";
 import GoalDetails from "@/app/components/ui/GoalDetails";
 import ModalHeader from "@/app/components/ui/ModalHeader";
+import SaveCancelSavingsAction from "@/app/components/ui/SaveCancelSavingsAction";
 import SavingsGoalCategory from "@/app/components/ui/SavingsGoalCategory";
 import { selectGoalPosition } from "@/app/consts/SelectGoalMenuPosition";
 import SavingsGoal from "@/app/types/savings-goal.types";
@@ -63,26 +64,6 @@ export default function EditSavingsGoalModal({
     spent: 0,
     dueDate: "Ongoing",
   });
-  const inputFields: InputField[] = [
-    {
-      label: "Target Amount",
-      stateKey: "amount",
-      placeholder: "2,000",
-      id: "amount",
-    },
-    {
-      label: "Current Savings",
-      stateKey: "spent",
-      placeholder: "750",
-      id: "spent",
-    },
-  ];
-  const handleInputChange = (stateKey: string, value: string) => {
-    setGoal({
-      ...goal,
-      [stateKey]: Number(value),
-    });
-  };
 
   const handleUpdateGoal = () => {
     setMessage("");
@@ -157,13 +138,16 @@ export default function EditSavingsGoalModal({
         isModalOpen={isEditModalOpen}
         setIsModalOpen={() => setIsEditModalOpen(false)}
       />
-      <div className="bg-white w-[93%] sm:w-200 z-50 py-8 sm:py-6 pl-4 sm:pl-6 sm:pr-3 md:pr-6 rounded-2xl space-y-4 relative">
-        <ModalHeader
-          icon={<RiTargetFill />}
-          title="Edit Savings Goal"
-          desc="Update your savings goal details below."
-          setIsModalOpen={() => setIsEditModalOpen(false)}
-        />
+      <div className="bg-white w-[94%] sm:w-200 z-50 pt-8 pb-1 sm:py-6 pl-4 sm:pl-6 sm:pr-3 md:pr-6 rounded-2xl space-y-5 relative">
+        <div className="pr-7">
+          <ModalHeader
+            icon={<RiTargetFill />}
+            title="Edit Savings Goal"
+            desc="Update your savings goal details below."
+            setIsModalOpen={() => setIsEditModalOpen(false)}
+          />
+        </div>
+
         {message && (
           <p className="flex items-center gap-2 text-pink-500 text-sm">
             <BsExclamationCircle /> {message}
@@ -188,30 +172,30 @@ export default function EditSavingsGoalModal({
               select={categorySelect as keyof typeof selectGoalPosition}
               setSelect={setCategorySelect}
             />
-            {inputFields.map((field) => (
-              <div key={field.id} className="flex flex-col gap-1 w-full">
-                <label className="text-lg font-semibold">{field.label}</label>
-                <div className="relative w-full">
-                  <div className="absolute left-3.5 inset-y-0 my-auto -z-10 flex justify-center items-center border-r pr-3.5">
-                    <LuDollarSign className="text-xl text-Gray-purple" />
-                  </div>
-                  <input
-                    type="number"
-                    value={goal[field.stateKey]}
-                    onKeyDown={(e) => {
-                      if (e.key === "-") {
-                        e.preventDefault();
-                      }
-                    }}
-                    onChange={(e) =>
-                      handleInputChange(field.stateKey, e.target.value)
-                    }
-                    className="border rounded-xl py-2.5 px-3.5 outline-Purple pl-15 w-full"
-                    placeholder={field.placeholder}
-                  />
+
+            <div className="flex flex-col gap-1 w-full">
+              <label className="text-lg font-semibold">Target Amount</label>
+              <div className="relative w-full">
+                <div className="absolute left-3.5 inset-y-0 my-auto -z-10 flex justify-center items-center border-r pr-3.5">
+                  <LuDollarSign className="text-xl text-Gray-purple" />
                 </div>
+                <input
+                  type="number"
+                  value={goal["amount"]}
+                  onKeyDown={(e) => {
+                    if (e.key === "-") {
+                      e.preventDefault();
+                    }
+                  }}
+                  onChange={(e) => {
+                    setGoal({ ...goal, amount: Number(e.target.value) });
+                  }}
+                  className="border rounded-xl py-2.5 px-3.5 outline-Purple pl-15 w-full"
+                  placeholder={"2000"}
+                />
               </div>
-            ))}
+            </div>
+
             <div className="flex flex-col gap-1">
               <label className="text-lg font-semibold">
                 Target Date{" "}
@@ -222,7 +206,6 @@ export default function EditSavingsGoalModal({
               <DatePicker date={date || undefined} setDate={setDate} />
             </div>
           </div>
-
           <GoalDetails
             title={selectedGoalData?.title}
             amount={selectedGoalData?.amount}
@@ -231,6 +214,18 @@ export default function EditSavingsGoalModal({
             dueDate={selectedGoalData?.dueDate}
             setIsEditModalOpen={setIsEditModalOpen}
             handleUpdateGoal={handleUpdateGoal}
+          />
+          <div className="grid gap-3 sm:hidden">
+            <SaveCancelSavingsAction
+              handleUpdateGoal={handleUpdateGoal}
+              setIsEditModalOpen={setIsEditModalOpen}
+            />
+          </div>
+        </div>
+        <div className="hidden sm:grid grid-cols-2 gap-3">
+          <SaveCancelSavingsAction
+            handleUpdateGoal={handleUpdateGoal}
+            setIsEditModalOpen={setIsEditModalOpen}
           />
         </div>
       </div>

@@ -39,7 +39,7 @@ export default function GoalDetails({
 
   return (
     <div className="md:w-[40%] space-y-2">
-      <div className="bg-Purple-Theme rounded-2xl w-full flex flex-col items-center justify-center px-5 gap-3 pt-10 md:pt-20 pb-5">
+      <div className="bg-Purple-Theme rounded-2xl w-full flex flex-col items-center justify-center px-5 gap-3 pt-10 md:pt-12 pb-5">
         <div
           className="flex justify-center items-center size-20 rounded-full"
           style={{ backgroundColor: savingsGoalsCategory?.background }}
@@ -111,7 +111,7 @@ export default function GoalDetails({
           </div>
         </div>
       </div>
-      <div className="flex flex-wrap lg:flex-nowrap gap-3">
+      {/* <div className="flex flex-wrap lg:flex-nowrap gap-3">
         <button
           className="border rounded-2xl px-5 py-2.5 text-Purple font-semibold w-full lg:w-auto cursor-pointer"
           onClick={() => setIsEditModalOpen(false)}
@@ -125,7 +125,7 @@ export default function GoalDetails({
           <IoMdSave className="text-xl" />
           Save Changes
         </button>
-      </div>
+      </div> */}
     </div>
   );
 }
