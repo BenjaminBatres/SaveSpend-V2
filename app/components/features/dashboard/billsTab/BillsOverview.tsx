@@ -4,6 +4,7 @@ import UpcomingBill from "@/app/components/ui/UpcomingBill";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { BsExclamationCircle } from "react-icons/bs";
 import type Bill from "@/app/types/bill.types";
+import { LuCalendarCheck } from "react-icons/lu";
 
 interface TBills {
   demoBills: Bill[];
@@ -27,7 +28,7 @@ export default function BillsOverview({ demoBills }: TBills) {
   today.setHours(0, 0, 0, 0);
 
   const nextSevenDays = new Date(today);
-  nextSevenDays.setDate(today.getDate() + 7);
+  nextSevenDays.setDate(today.getDate() + 10);
   const upcomingBills = demoBills.filter((bill) => {
     const dueDate = new Date(`${bill.dueDate}T00:00:00`);
 
@@ -94,18 +95,46 @@ export default function BillsOverview({ demoBills }: TBills) {
         ))}
       </div>
       <div className="px-3 py-4 shadow rounded-2xl space-y-3.5">
-        <h2 className="font-semibold text-lg">Upcoming payments</h2>
+        <div className="space-y-1.5">
+          <h2 className="font-semibold text-lg">Upcoming payments</h2>
+          <p className="text-Gray-purple text-sm">
+            Bills due within the next 10 days
+          </p>
+        </div>
         <div className="space-y-3">
-          {sortedUpcomingBills.map((bill) => (
-            <UpcomingBill
-              key={bill.id}
-              category={bill.category}
-              name={bill.name}
-              dueDate={bill.dueDate}
-              status={bill.status}
-              isPaid={bill.isPaid}
-            />
-          ))}
+          {sortedUpcomingBills.length < 1 ? (
+            <div className="flex justify-between items-center">
+              <div className="flex gap-4">
+                <div className="flex justify-center items-center size-12 bg-Purple-Theme rounded-2xl">
+                  <LuCalendarCheck className="text-2xl text-Purple" />
+                </div>
+                <div>
+                  <p className="text-[17px] font-semibold">
+                    You're all caught up!
+                  </p>
+                  <p className="text-Gray-purple text-[15px]">
+                    No bills due in the next 10 days.
+                  </p>
+                </div>
+              </div>
+              <div className="py-0.5 px-3 font-medium rounded-full bg-[#E5F7EE] text-Green">
+                All Paid
+              </div>
+            </div>
+          ) : (
+            <>
+              {sortedUpcomingBills.map((bill) => (
+                <UpcomingBill
+                  key={bill.id}
+                  category={bill.category}
+                  name={bill.name}
+                  dueDate={bill.dueDate}
+                  status={bill.status}
+                  isPaid={bill.isPaid}
+                />
+              ))}
+            </>
+          )}
         </div>
       </div>
     </div>
