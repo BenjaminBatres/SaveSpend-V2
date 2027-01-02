@@ -96,7 +96,7 @@ export default function BillsOverview({ demoBills }: TBills) {
       <div className="px-3 py-4 shadow rounded-2xl space-y-3.5">
         <h2 className="font-semibold text-lg">Upcoming payments</h2>
         <div className="space-y-3">
-          {sortedUpcomingBills.slice(0, 3).map((bill) => (
+          {sortedUpcomingBills.map((bill) => (
             <UpcomingBill
               key={bill.id}
               category={bill.category}
