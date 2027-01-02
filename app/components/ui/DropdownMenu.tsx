@@ -1,42 +1,44 @@
 import { FaRegCheckCircle, FaRegTrashAlt } from "react-icons/fa";
 import { RxReload } from "react-icons/rx";
-
 interface IProps {
   id: string;
   isOpen: boolean;
-  handleIsPaid: (id: string) => void;
   handleEditClick: (id: string) => void;
+  handleMarkAsPaid: (id: string) => void;
+  handleMarkAsUnPaid: (id: string) => void;
+  setIsOpen: (isOpen: boolean) => void;
 }
 export default function DropdownMenu({
   isOpen,
-  handleIsPaid,
   id,
   handleEditClick,
+  handleMarkAsPaid,
+  handleMarkAsUnPaid,
+  setIsOpen,
 }: IProps) {
-  const markButtons = [
-    {
-      icon: <FaRegCheckCircle className="text-Green text-lg" />,
-      title: "Paid",
-    },
-    {
-      icon: <RxReload className="text-lg" />,
-      title: "Unpaid",
-    },
-  ];
   return (
     <div
-      className={`${isOpen ? "opacity-100" : "opacity-0 pointer-events-none"} absolute right-0 z-20 rounded-lg px-4 py-3.5 bg-white border shadow space-y-3 w-50`}
+      className={`${isOpen ? "opacity-100" : "opacity-0 pointer-events-none"} absolute right-0 z-20 rounded-lg px-4 py-3.5 bg-white border shadow space-y-3 w-45`}
     >
-      {markButtons.map((item) => (
-        <button
-          key={item.title}
-          onClick={() => handleIsPaid(id)}
-          className="flex items-center gap-3 cursor-pointer"
-        >
-          {item.icon}
-          <span className="font-normal">{item.title} Paid</span>
-        </button>
-      ))}
+      <button
+        onClick={() => {
+          (handleMarkAsPaid(id), setIsOpen(false));
+        }}
+        className="flex items-center gap-3 cursor-pointer"
+      >
+        <FaRegCheckCircle className="text-Green text-lg" />
+        <span className="font-normal">Paid</span>
+      </button>
+      <button
+        onClick={() => {
+          (handleMarkAsUnPaid(id), setIsOpen(false));
+        }}
+        className="flex items-center gap-3 cursor-pointer"
+      >
+        <RxReload className="text-lg" />
+        <span className="font-normal">Unpaid</span>
+      </button>
+
       <button
         onClick={() => handleEditClick(id)}
         className="font-medium flex items-center gap-3 cursor-pointer py-3 border-y w-full"

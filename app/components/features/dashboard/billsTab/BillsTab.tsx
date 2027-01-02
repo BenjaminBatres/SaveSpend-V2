@@ -9,7 +9,7 @@ import DeleteBillModal from "../modals/DeleteBillModal";
 export default function BillsTab() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const { bills, addBill, deleteBill, handleMarkAsPaid, handleMarkAsUnpaid } =
+  const { bills, addBill, deleteBill, handleMarkAsPaid, handleMarkAsUnPaid } =
     useDemoBills();
   const [postsPerPage, setPostsPerPage] = useState(6);
   const [selectedBill, setSelectedBill] = useState("");
@@ -82,7 +82,7 @@ export default function BillsTab() {
               isPaid={bill.isPaid}
               handleEditClick={handleEditClick}
               handleMarkAsPaid={handleMarkAsPaid}
-              handleMarkAsUnpaid={handleMarkAsUnpaid}
+              handleMarkAsUnPaid={handleMarkAsUnPaid}
               selectedBill={selectedBill}
             />
           ))}

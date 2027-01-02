@@ -14,7 +14,7 @@ type TBill = {
   status: string;
   handleEditClick: (id: string) => void;
   handleMarkAsPaid: (id: string) => void;
-  handleMarkAsUnpaid: (id: string) => void;
+  handleMarkAsUnPaid: (id: string) => void;
   selectedBill: string;
   isPaid: boolean;
 };
@@ -30,7 +30,7 @@ export default function Bill({
   isPaid,
   handleEditClick,
   handleMarkAsPaid,
-  handleMarkAsUnpaid,
+  handleMarkAsUnPaid,
 }: TBill) {
   const billCategory = billCategories.find((bill) => bill?.name === category);
   const billStatus = getBillStatus(dueDate, isPaid);
@@ -52,14 +52,6 @@ export default function Bill({
   const [isOpen, setIsOpen] = useState(false);
   const selectRef: any = useRef(null);
 
-  const handleIsPaid = (id: string) => {
-    if (isPaid) {
-      handleMarkAsUnpaid(id);
-    } else {
-      handleMarkAsPaid(id);
-    }
-    setIsOpen(false);
-  };
   useEffect(() => {
     function handleClickOutside(e: any) {
       if (selectRef.current && !selectRef.current.contains(e.target)) {
@@ -118,7 +110,14 @@ export default function Bill({
         />
         {/* Dropdown menu */}
         <div className="md:hidden">
-          <DropdownMenu id={id} isOpen={isOpen} handleIsPaid={handleIsPaid} handleEditClick={handleEditClick} />
+          <DropdownMenu
+            id={id}
+            isOpen={isOpen}
+            handleEditClick={handleEditClick}
+            handleMarkAsPaid={handleMarkAsPaid}
+            handleMarkAsUnPaid={handleMarkAsUnPaid}
+            setIsOpen={setIsOpen}
+          />
         </div>
         <div className="md:hidden capitalize text-lg">{frequency}</div>
         {status === "paid" ? (
@@ -156,7 +155,14 @@ export default function Bill({
           className="absolute -right-3 xl:right-0 top-9.5 text-[22px] cursor-pointer"
         />
         {/* Dropdown menu */}
-        <DropdownMenu id={id} isOpen={isOpen} handleIsPaid={handleIsPaid} handleEditClick={handleEditClick} />
+        <DropdownMenu
+          id={id}
+          isOpen={isOpen}
+          handleEditClick={handleEditClick}
+          handleMarkAsPaid={handleMarkAsPaid}
+          handleMarkAsUnPaid={handleMarkAsUnPaid}
+          setIsOpen={setIsOpen}
+        />
       </td>
     </tr>
   );
