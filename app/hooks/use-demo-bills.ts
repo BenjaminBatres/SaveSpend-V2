@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { demoBills } from "../data/demo-bills";
 import type Bill from "../types/bill.types";
+import { getBillStatus } from "@/lib/bill.utils";
 const STORAGE_KEY = "savespend-demo-bills";
 
 export function useDemoBills() {
@@ -39,20 +40,79 @@ export function useDemoBills() {
   };
 
   // Mark Bill Status as paid
-  const handleMarkAsPaid = (id: string) => {
+  const handleMarkAsPaid = (billId: string) => {
     setBills((prevBills) =>
-      prevBills.map((bill) =>
-        bill.id === id ? { ...bill, isPaid: true } : bill,
-      ),
+      prevBills.map((bill) => {
+        if (bill.id !== billId) return bill;
+
+        return {
+          ...bill,
+          isPaid: true,
+          status: "paid",
+        };
+      }),
     );
   };
 
   // Unmark bill status from paid
-  const handleMarkAsUnpaid = (id: string) => {
+  const handleMarkAsUnPaid = (billId: string) => {
     setBills((prevBills) =>
-      prevBills.map((bill) =>
-        bill.id === id ? { ...bill, isPaid: false } : bill,
-      ),
+      prevBills.map((bill) => {
+        if (bill.id !== billId) return bill;
+        const newIsPaid = !bill.isPaid;
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const [year, month, day] = bill.dueDate.split("-").map(Number);
+        const due = new Date(year, month - 1, day);
+
+        let newStatus: Bill["status"];
+
+        if (newIsPaid) {
+          newStatus = "paid";
+        } else if (due < today) {
+          newStatus = "overdue";
+        } else {
+          newStatus = "upcoming";
+        }
+        return {
+          ...bill,
+          isPaid: false,
+          status: newStatus,
+        };
+      }),
+    );
+  };
+
+  // For Notes if wanted toggle
+  const toggleBillPaid = (billId: string) => {
+    setBills((prevBills) =>
+      prevBills.map((bill) => {
+        if (bill.id !== billId) return bill;
+
+        const newIsPaid = !bill.isPaid;
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const [year, month, day] = bill.dueDate.split("-").map(Number);
+        const due = new Date(year, month - 1, day);
+
+        let newStatus: Bill["status"];
+
+        if (newIsPaid) {
+          newStatus = "paid";
+        } else if (due < today) {
+          newStatus = "overdue";
+        } else {
+          newStatus = "upcoming";
+        }
+
+        return {
+          ...bill,
+          isPaid: newIsPaid,
+          status: newStatus,
+        };
+      }),
     );
   };
 
@@ -62,6 +122,7 @@ export function useDemoBills() {
     isLoaded,
     bills,
     handleMarkAsPaid,
-    handleMarkAsUnpaid,
+    handleMarkAsUnPaid,
+    toggleBillPaid,
   };
 }
